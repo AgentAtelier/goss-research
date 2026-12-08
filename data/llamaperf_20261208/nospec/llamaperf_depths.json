@@ -1,0 +1,203 @@
+{
+  "format": "llamaperf-bench/1",
+  "version": "1.1.0",
+  "endpoint": "http://127.0.0.1:18099/v1",
+  "model": "AgentAtelier/Qwen3.8-27b-rx6800",
+  "server": null,
+  "workload": "standard-1",
+  "promptWords": 450,
+  "maxTokens": 256,
+  "warmup": 1,
+  "runs": 5,
+  "results": [
+    {
+      "index": 1,
+      "promptTokens": 570,
+      "genTokens": 256,
+      "ttftMs": 807.7227249999996,
+      "promptTps": 705.6877098511748,
+      "genTps": 30.660828235441393
+    },
+    {
+      "index": 2,
+      "promptTokens": 570,
+      "genTokens": 256,
+      "ttftMs": 811.3639360000016,
+      "promptTps": 702.5207489626442,
+      "genTps": 30.64110978712065
+    },
+    {
+      "index": 3,
+      "promptTokens": 570,
+      "genTokens": 256,
+      "ttftMs": 807.0306829999972,
+      "promptTps": 706.2928485954504,
+      "genTps": 30.65348209641136
+    },
+    {
+      "index": 4,
+      "promptTokens": 570,
+      "genTokens": 256,
+      "ttftMs": 808.4452549999987,
+      "promptTps": 705.0570171260401,
+      "genTps": 30.663966789929244
+    },
+    {
+      "index": 5,
+      "promptTokens": 570,
+      "genTokens": 256,
+      "ttftMs": 809.3329869999943,
+      "promptTps": 704.2836621708142,
+      "genTps": 30.661797049038658
+    }
+  ],
+  "failures": [],
+  "median": {
+    "ttftMs": 808.4452549999987,
+    "promptTps": 705.0570171260401,
+    "genTps": 30.660828235441393
+  },
+  "depthRuns": 3,
+  "depths": [
+    {
+      "targetTokens": 4000,
+      "runs": [
+        {
+          "index": 1,
+          "promptTokens": 4013,
+          "genTokens": 256,
+          "ttftMs": 3578.4466729999986,
+          "promptTps": 1121.436300917597,
+          "genTps": 30.122960069555905
+        },
+        {
+          "index": 2,
+          "promptTokens": 4011,
+          "genTokens": 256,
+          "ttftMs": 3576.7141799999954,
+          "promptTps": 1121.4203311040094,
+          "genTps": 30.126954326282302
+        },
+        {
+          "index": 3,
+          "promptTokens": 4013,
+          "genTokens": 256,
+          "ttftMs": 3574.896326000002,
+          "promptTps": 1122.5500361545303,
+          "genTps": 30.128342457098118
+        }
+      ],
+      "failures": [],
+      "median": {
+        "ttftMs": 3576.7141799999954,
+        "promptTps": 1121.436300917597,
+        "genTps": 30.126954326282302
+      }
+    },
+    {
+      "targetTokens": 16000,
+      "runs": [
+        {
+          "index": 1,
+          "promptTokens": 16034,
+          "genTokens": 256,
+          "ttftMs": 16293.80747,
+          "promptTps": 984.0548336858432,
+          "genTps": 28.219495377892496
+        },
+        {
+          "index": 2,
+          "promptTokens": 16033,
+          "genTokens": 256,
+          "ttftMs": 16161.276431999984,
+          "promptTps": 992.0627289224512,
+          "genTps": 28.222577609330866
+        },
+        {
+          "index": 3,
+          "promptTokens": 16034,
+          "genTokens": 256,
+          "ttftMs": 16185.511717000016,
+          "promptTps": 990.6390530216676,
+          "genTps": 28.211384430104925
+        }
+      ],
+      "failures": [],
+      "median": {
+        "ttftMs": 16185.511717000016,
+        "promptTps": 990.6390530216676,
+        "genTps": 28.219495377892496
+      }
+    },
+    {
+      "targetTokens": 32000,
+      "runs": [
+        {
+          "index": 1,
+          "promptTokens": 32057,
+          "genTokens": 256,
+          "ttftMs": 36193.160153000004,
+          "promptTps": 885.7198394526719,
+          "genTps": 27.98641632551814
+        },
+        {
+          "index": 2,
+          "promptTokens": 32056,
+          "genTokens": 256,
+          "ttftMs": 36046.728696000006,
+          "promptTps": 889.2901286644953,
+          "genTps": 27.94271752112827
+        },
+        {
+          "index": 3,
+          "promptTokens": 32056,
+          "genTokens": 256,
+          "ttftMs": 36020.74473700003,
+          "promptTps": 889.9316278453427,
+          "genTps": 27.985429902389757
+        }
+      ],
+      "failures": [],
+      "median": {
+        "ttftMs": 36046.728696000006,
+        "promptTps": 889.2901286644953,
+        "genTps": 27.985429902389757
+      }
+    },
+    {
+      "targetTokens": 64000,
+      "runs": [
+        {
+          "index": 1,
+          "promptTokens": 64103,
+          "genTokens": 256,
+          "ttftMs": 76803.319578,
+          "promptTps": 834.6384030301998,
+          "genTps": 27.892104213293848
+        },
+        {
+          "index": 2,
+          "promptTokens": 64104,
+          "genTokens": 256,
+          "ttftMs": 76540.826566,
+          "promptTps": 837.5138194349663,
+          "genTps": 27.87948219868914
+        },
+        {
+          "index": 3,
+          "promptTokens": 64104,
+          "genTokens": 256,
+          "ttftMs": 76533.91284300003,
+          "promptTps": 837.5894765958396,
+          "genTps": 27.897281294804348
+        }
+      ],
+      "failures": [],
+      "median": {
+        "ttftMs": 76540.826566,
+        "promptTps": 837.5138194349663,
+        "genTps": 27.892104213293848
+      }
+    }
+  ]
+}

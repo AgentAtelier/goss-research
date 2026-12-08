@@ -1,0 +1,82 @@
+{
+  "max_tokens": 256,
+  "sse": {
+    "transport": "sse",
+    "streamed_deltas": 253,
+    "streamed_content_deltas": 11,
+    "streamed_reasoning_deltas": 242,
+    "usage": {
+      "completion_tokens": 256,
+      "prompt_tokens": 53,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 309
+    },
+    "timings": {
+      "adapt_g1_steps": 53,
+      "adapt_g2_steps": 25,
+      "cache_n": 0,
+      "decode_tok_s": 65.11852663855385,
+      "predicted_ms": 3931.292878,
+      "predicted_n": 256,
+      "predicted_per_second": 65.11852663855385,
+      "prompt_ms": 152.202647,
+      "prompt_n": 53,
+      "prompt_per_second": 348.21996229802755,
+      "sam_hits": 1,
+      "spec_steps": 80,
+      "spec_tau": 3.2,
+      "thinking_budget_hit": false,
+      "thinking_tokens": 244
+    },
+    "finish_reason": "length",
+    "wall_s": 4.092,
+    "client_ttft_s": 0.197,
+    "client_gen_tps": 65.493
+  },
+  "json": {
+    "transport": "json",
+    "usage": {
+      "completion_tokens": 256,
+      "prompt_tokens": 53,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 309
+    },
+    "timings": {
+      "adapt_g1_steps": 53,
+      "adapt_g2_steps": 25,
+      "cache_n": 0,
+      "decode_tok_s": 80.99378403618041,
+      "predicted_ms": 3160.736383,
+      "predicted_n": 256,
+      "predicted_per_second": 80.99378403618041,
+      "prompt_ms": 136.175226,
+      "prompt_n": 53,
+      "prompt_per_second": 389.204421074359,
+      "sam_hits": 1,
+      "spec_steps": 80,
+      "spec_tau": 3.2,
+      "thinking_budget_hit": false,
+      "thinking_tokens": 244
+    },
+    "finish_reason": "length",
+    "answer_chars": 46,
+    "wall_s": 3.298
+  },
+  "checks": {
+    "sse_usage_present": true,
+    "sse_counts_match_deltas": false,
+    "sse_usage_vs_timings": true,
+    "sse_finish_reason": "length",
+    "sse_hit_max_tokens": true,
+    "sse_cached_tokens": 0,
+    "json_completion_tokens": 256,
+    "transports_agree": true,
+    "spec_tau": 3.2,
+    "spec_steps": 80,
+    "sam_hits": 1
+  }
+}

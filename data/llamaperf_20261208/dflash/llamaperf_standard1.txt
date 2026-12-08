@@ -1,0 +1,18 @@
+llamaperf-bench 1.1.0
+endpoint: http://127.0.0.1:18099/v1
+model: AgentAtelier/Qwen3.8-27b-rx6800
+server: did not say what it is
+workload: standard-1
+prompt tokens: 570, max new tokens: 256, warmup runs: 1, measured runs: 5 (5 ok, 0 failed), concurrent requests: 1
+
+run  prompt_tokens  gen_tokens  ttft_ms  prompt_tps  gen_tps
+1    570            256         814      700.6       66.2
+2    569            256         815      698.5       70.9
+3    570            256         816      698.8       83.1
+4    570            256         817      697.8       72.2
+5    569            256         816      697.4       74.2
+
+median: ttft_ms 816, prompt_tps 698.5, gen_tps 72.2
+range: gen_tps 66.2 to 83.1
+
+Nothing was sent. To add this to llamaperf, rerun with --submit --hardware "<your GPU or Mac and its memory>" (see --help).

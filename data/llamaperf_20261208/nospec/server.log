@@ -1,0 +1,2 @@
+[Goss2Spine] Trunk verified: w4 (<goss-repo>/models/trunks/daisyrose-27b-w4h1024-p1g.goss, nib[8]=68, nib[15]=986, head_tier=W4_G256+H1024)
+[goss2-server] ready model=daisyrose-27b-w4h1024-p1g.goss ctx=163840 pool=65536 active=16384 trunk=w4 mallard=off w8_gqa=off spec_mode=none mtp=off dmtp=off(narrow=no) mtp_steps=0 max_draft=7 sam=off adaptive=off gpu_topk=on prefill_pv=auto prefill_flush=lazy port=18099 free_vram_mib=1480.00

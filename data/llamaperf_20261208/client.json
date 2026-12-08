@@ -1,0 +1,10 @@
+{
+  "name": "llamaperf-bench",
+  "version": "1.1.0",
+  "source_url": "https://llamaperf.com/llamaperf-bench.mjs",
+  "npm_package": "llamaperf-bench",
+  "sha256": "6a95597fe9e811274a6d6c29bf57ff6636778433c6569cff8b2c6bf23f46ccfb",
+  "specification": "https://github.com/llamaperf/llamaperf-bench/blob/main/SPEC.md",
+  "format": "llamaperf-bench/1",
+  "modified": false
+}

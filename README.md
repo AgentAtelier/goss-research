@@ -1,6 +1,6 @@
 # Goss Research — empirical LLM inference optimization on one AMD RX 6800 (RDNA2, gfx1030)
 
-An open research corpus on **LLM inference optimization under a hard VRAM and memory-bandwidth budget**: what was measured, how it was measured, which conclusions transfer to other GPUs and models, and which ones did not survive scrutiny. The measurements come from fitting a 27-billion-parameter hybrid LLM (`RadixArk/DaisyRose-27B`, 48 Gated DeltaNet + 16 GQA layers, a finetune of `Qwen/Qwen3.8-27B`) into `16 GiB` of VRAM on one AMD Radeon RX 6800 (`gfx1030`, RDNA2, HIP/ROCm). Across the repository this covers `30` indexed experiments, `6` archived branch and deep-dive reports, `8` sanitized evaluation/calibration corpora, certification result JSONs, and `0.2 s` hardware telemetry CSVs.
+An open research corpus on **LLM inference optimization under a hard VRAM and memory-bandwidth budget**: what was measured, how it was measured, which conclusions transfer to other GPUs and models, and which ones did not survive scrutiny. The measurements come from fitting a 27-billion-parameter hybrid LLM (`RadixArk/DaisyRose-27B`, 48 Gated DeltaNet + 16 GQA layers, a finetune of `Qwen/Qwen3.8-27B`) into `16 GiB` of VRAM on one AMD Radeon RX 6800 (`gfx1030`, RDNA2, HIP/ROCm). Across the repository this covers `32` indexed experiments, `6` archived branch and deep-dive reports, `8` sanitized evaluation/calibration corpora, certification result JSONs, and `0.2 s` hardware telemetry CSVs.
 
 It is written for researchers, GPU performance engineers and AI agents who want the **method** rather than this particular implementation: a reusable optimization and falsification loop, portability-tagged findings, a negative-results registry, a benchmark-pitfall audit trail, provenance-tagged datasets, and an `R0–R4` reproducibility rubric. Numbers carry their conditions, rejected approaches keep their reopen criteria, and measured claims are kept separate from unverified hypotheses.
 
@@ -40,8 +40,9 @@ It is written for researchers, GPU performance engineers and AI agents who want 
 | [Datasets & Provenance](DATASETS.md) | Sanitized corpora, retrieval probes, upstream evals, decode snippet, and licensing inventory |
 | [Related Work](RELATED_WORK.md) | Literature and open-source foundations (GDN, GPTQ, Hadamard, DFlash2, MLA, SAM) |
 | [`experiments.jsonl`](experiments.jsonl) | Machine-readable index of decisive positive, negative, and superseded experiments |
+| [Artifact Provenance Audit](AUDIT_ARTIFACT_PROVENANCE_20261208.md) | Which of the three 27B packs sits behind each published number, and what still needs a digest |
 | [`ai/START_RESEARCH.md`](ai/START_RESEARCH.md) | Drop-in transfer prompt for starting an investigation on another GPU or model |
-| [`data/`](data/) & [`archive/`](archive/) | [Certification guide](data/certification_20261207/README.md), JSONs, `0.2 s` telemetry CSVs, and branch archives |
+| [`data/`](data/) & [`archive/`](archive/) | [Certification guide](data/certification_20261207/README.md), JSONs, `0.2 s` telemetry CSVs, branch archives, and the [third-party `llamaperf-bench` measurement](data/llamaperf_20261208/README.md) |
 | [`CITATION.cff`](CITATION.cff) | Machine-readable citation metadata |
 
 ## Acknowledgments

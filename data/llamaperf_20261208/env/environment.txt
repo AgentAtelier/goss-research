@@ -1,0 +1,22 @@
+captured_utc=2026-12-08T20:48:06Z
+Linux <host> 7.3.7-arch1-1 #1 SMP PREEMPT_DYNAMIC Fri, 04 Dec 2026 16:41:30 +0000 x86_64 GNU/Linux
+--- cpu
+model name	: AMD Ryzen 5 5600X 6-Core Processor
+--- rocm toolchain
+10.3.0
+10.3.0
+--- amd-smi
+AMDSMI Tool: 27.2.0+unknown | AMDSMI Library version: 27.2.0 | ROCm version: 10.2.0 | amdgpu version: N/A | ionic version: N/A
+--- gpu id
+path=/sys/class/drm/card0/device
+113-V395TRIO-2OC
+--- power envelope
+active
+# /etc/systemd/system/rx6800-power.service
+Description=RX 6800 197W power cap and -75mV undervolt (PR3)
+ExecStart=/bin/sh -ec 'pci=/sys/bus/pci/devices/0000:0a:00.0; [ "$$(cat "$$pci/device")" = "0x73bf" ]; for f in "$$pci"/hwmon/hwmon*/power1_cap; do [ -w "$$f" ] && printf "197000000\\n" > "$$f" && break; done; printf "vo -75\\n" > "$$pci/pp_od_clk_voltage"; printf "c\\n" > "$$pci/pp_od_clk_voltage"'
+ExecStop=/bin/sh -ec 'pci=/sys/bus/pci/devices/0000:0a:00.0; [ "$$(cat "$$pci/device")" = "0x73bf" ]; printf "vo 0\\n" > "$$pci/pp_od_clk_voltage"; printf "c\\n" > "$$pci/pp_od_clk_voltage"; for f in "$$pci"/hwmon/hwmon*/power1_cap; do [ -w "$$f" ] && printf "215000000\\n" > "$$f" && break; done'
+--- gcc/host
+g++ (GCC) 16.2.1 20260810
+v26.14.0
+Python 3.14.10

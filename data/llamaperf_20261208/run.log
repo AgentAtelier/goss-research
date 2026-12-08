@@ -1,0 +1,93 @@
+=== LLAMAPERF RUN START 2026-12-08T20:32:10Z gtt=19849216 bench_sha=6a95597fe9e811274a6d6c29bf57ff6636778433c6569cff8b2c6bf23f46ccfb ===
+=== arm dflash start 2026-12-08T20:32:10Z pre_gtt=19849216 pre_vram=17276928 ===
+{"active_tokens":16384,"adaptive_draft":true,"ctx":163840,"default_max_tokens":2048,"default_reasoning_effort":"medium","default_thinking_budget":1024,"dmtp":true,"dmtp_narrow":false,"dmtp_vram_mib":986.060546875,"draft":true,"gpu_prefill_topk":true,"gpu_topk":true,"loading":false,"mallard":false,"mallard_block_topk":0,"mallard_idx_int8":false,"max_draft":7,"model":"daisyrose-27b-w4h1024-p1g.goss","model_file_bytes":14115283712,"model_header_sha256":"3130688a3952a7d5be11e340d0e83dc72f9118f6ca8266e7c81262690dc77aab","model_payload_sha256":"7bb8f64c0a253540ec2989adf258c44892e5cb6f40f0df4c17dfa8f67564d4c5","mtp":false,"mtp_steps":0,"pool_tokens":65536,"prefill_a4":"all","prefill_flush":"lazy","prefill_pv":"auto","reasoning_format":"split","sam":true,"spec_draft":true,"spec_mode":"dflash2+sam","status":"ok","trunk":"w4","ub":512,"vram_free_mib":464.0,"w8_gqa":"off"}
+server_model_id=daisyrose-27b-w4h1024-p1g.goss
+bench_model_arg=AgentAtelier/Qwen3.8-27b-rx6800 (hf-id probe HTTP 200)
+llamaperf rc: standard1=0 depths_json=0
+PROBE_FAILED dflash
+llamaperf-bench 1.1.0
+endpoint: http://127.0.0.1:18099/v1
+model: AgentAtelier/Qwen3.8-27b-rx6800
+server: did not say what it is
+workload: standard-1
+prompt tokens: 570, max new tokens: 256, warmup runs: 1, measured runs: 5 (5 ok, 0 failed), concurrent requests: 1
+
+run  prompt_tokens  gen_tokens  ttft_ms  prompt_tps  gen_tps
+1    570            256         814      700.6       66.2
+2    569            256         815      698.5       70.9
+3    570            256         816      698.8       83.1
+4    570            256         817      697.8       72.2
+5    569            256         816      697.4       74.2
+
+median: ttft_ms 816, prompt_tps 698.5, gen_tps 72.2
+range: gen_tps 66.2 to 83.1
+
+Nothing was sent. To add this to llamaperf, rerun with --submit --hardware "<your GPU or Mac and its memory>" (see --help).
+median: {"ttftMs": 817.3598410000013, "promptTps": 697.3672688673227, "genTps": 76.37645270162061}
+range gen_tps: 66.80983166461195 to 79.74256126669218
+depth   4000 ok=3 fail=0 median={"ttftMs": 3594.4443729999984, "promptTps": 1113.1066681832335, "genTps": 72.16365336474477}
+depth  16000 ok=3 fail=0 median={"ttftMs": 16059.138974000001, "promptTps": 995.6324573743614, "genTps": 61.35720656805993}
+depth  32000 ok=3 fail=0 median={"ttftMs": 35912.037954, "promptTps": 890.2028907674171, "genTps": 61.007195261339355}
+depth  64000 ok=3 fail=0 median={"ttftMs": 76281.06531799998, "promptTps": 838.0192349636166, "genTps": 59.81396365472745}
+=== arm dflash end 2026-12-08T20:40:56Z gtt_delta=0 vram_delta=0 peak_vram=16759316480 peak_gtt=19877888 ===
+=== arm nospec start 2026-12-08T20:40:56Z pre_gtt=19849216 pre_vram=17276928 ===
+{"active_tokens":16384,"adaptive_draft":false,"ctx":163840,"default_max_tokens":2048,"default_reasoning_effort":"medium","default_thinking_budget":1024,"dmtp":false,"dmtp_narrow":false,"dmtp_vram_mib":0.0,"draft":false,"gpu_prefill_topk":true,"gpu_topk":true,"loading":false,"mallard":false,"mallard_block_topk":0,"mallard_idx_int8":false,"max_draft":7,"model":"daisyrose-27b-w4h1024-p1g.goss","model_file_bytes":14115283712,"model_header_sha256":"3130688a3952a7d5be11e340d0e83dc72f9118f6ca8266e7c81262690dc77aab","model_payload_sha256":"7bb8f64c0a253540ec2989adf258c44892e5cb6f40f0df4c17dfa8f67564d4c5","mtp":false,"mtp_steps":0,"pool_tokens":65536,"prefill_a4":"all","prefill_flush":"lazy","prefill_pv":"auto","reasoning_format":"split","sam":false,"spec_draft":false,"spec_mode":"none","status":"ok","trunk":"w4","ub":512,"vram_free_mib":1480.0,"w8_gqa":"off"}
+server_model_id=daisyrose-27b-w4h1024-p1g.goss
+bench_model_arg=AgentAtelier/Qwen3.8-27b-rx6800 (hf-id probe HTTP 200)
+llamaperf rc: standard1=0 depths_json=0
+PROBE_FAILED nospec
+llamaperf-bench 1.1.0
+endpoint: http://127.0.0.1:18099/v1
+model: AgentAtelier/Qwen3.8-27b-rx6800
+server: did not say what it is
+workload: standard-1
+prompt tokens: 569, max new tokens: 256, warmup runs: 1, measured runs: 5 (5 ok, 0 failed), concurrent requests: 1
+
+run  prompt_tokens  gen_tokens  ttft_ms  prompt_tps  gen_tps
+1    569            256         808      704.4       30.6
+2    570            256         809      705         30.7
+3    570            256         809      704.9       30.7
+4    570            256         809      704.7       30.7
+5    570            256         809      704.6       30.7
+
+median: ttft_ms 809, prompt_tps 704.7, gen_tps 30.7
+range: gen_tps 30.6 to 30.7
+
+Nothing was sent. To add this to llamaperf, rerun with --submit --hardware "<your GPU or Mac and its memory>" (see --help).
+median: {"ttftMs": 808.4452549999987, "promptTps": 705.0570171260401, "genTps": 30.660828235441393}
+range gen_tps: 30.64110978712065 to 30.663966789929244
+depth   4000 ok=3 fail=0 median={"ttftMs": 3576.7141799999954, "promptTps": 1121.436300917597, "genTps": 30.126954326282302}
+depth  16000 ok=3 fail=0 median={"ttftMs": 16185.511717000016, "promptTps": 990.6390530216676, "genTps": 28.219495377892496}
+depth  32000 ok=3 fail=0 median={"ttftMs": 36046.728696000006, "promptTps": 889.2901286644953, "genTps": 27.985429902389757}
+depth  64000 ok=3 fail=0 median={"ttftMs": 76540.826566, "promptTps": 837.5138194349663, "genTps": 27.892104213293848}
+=== arm nospec end 2026-12-08T20:51:41Z gtt_delta=0 vram_delta=0 peak_vram=15693127680 peak_gtt=19873792 ===
+=== LLAMAPERF RUN END 2026-12-08T20:51:41Z total_gtt_delta=0 ===
+=== probe dflash start 2026-12-08T20:55:04Z ===
+{
+  "sse_usage_present": true,
+  "sse_counts_match_deltas": false,
+  "sse_usage_vs_timings": true,
+  "sse_finish_reason": "length",
+  "sse_hit_max_tokens": true,
+  "sse_cached_tokens": 0,
+  "json_completion_tokens": 256,
+  "transports_agree": true,
+  "spec_tau": 3.2,
+  "spec_steps": 80,
+  "sam_hits": 1
+}
+=== probe nospec start 2026-12-08T20:55:44Z ===
+{
+  "sse_usage_present": true,
+  "sse_counts_match_deltas": false,
+  "sse_usage_vs_timings": true,
+  "sse_finish_reason": "length",
+  "sse_hit_max_tokens": true,
+  "sse_cached_tokens": 0,
+  "json_completion_tokens": 256,
+  "transports_agree": true,
+  "spec_tau": 1.0,
+  "spec_steps": 0,
+  "sam_hits": 0
+}
+=== probe run end 2026-12-08T20:56:31Z ===
