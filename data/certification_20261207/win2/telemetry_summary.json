@@ -1,0 +1,16 @@
+{
+  "samples": 5785,
+  "power_cap_w": 197.0,
+  "sclk_med_mhz": 2320.0,
+  "sclk_max_mhz": 2320.0,
+  "power_med_w": 164.0,
+  "power_mean_w": 165.63,
+  "power_max_w": 199.0,
+  "temp_edge_max_c": 72.0,
+  "temp_junction_max_c": 89.0,
+  "pre_vram_bytes": 17276928,
+  "post_vram_bytes": 17276928,
+  "pre_gtt_bytes": 19849216,
+  "post_gtt_bytes": 19849216,
+  "gtt_delta_bytes": 0
+}

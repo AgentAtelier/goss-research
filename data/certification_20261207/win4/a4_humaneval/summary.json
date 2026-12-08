@@ -1,0 +1,25 @@
+{
+  "benchmark": "openai/openai_humaneval",
+  "total": 164,
+  "expected_total": 164,
+  "passed": 161,
+  "pass_at_1": 0.9817073170731707,
+  "pass_at_1_pct": 98.17073170731707,
+  "wilson_95_ci": [
+    0.9476,
+    0.9938
+  ],
+  "thinking_budget_hits": 0,
+  "finish_length": 0,
+  "mean_completion_tokens": 724.7,
+  "mean_decode_tok_s": 137.53,
+  "median_decode_tok_s": 137.08,
+  "mean_spec_tau": 5.647,
+  "total_sam_hits": 7571,
+  "wall_s": 983.54,
+  "failed_task_ids": [
+    "HumanEval/38",
+    "HumanEval/50",
+    "HumanEval/145"
+  ]
+}

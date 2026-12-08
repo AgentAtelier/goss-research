@@ -1,0 +1,75 @@
+{
+  "name": "needle_64k_clean",
+  "sources": "MIT llama.cpp (src/docs/tools) + Public Domain Project Gutenberg #1661",
+  "snap_pos": 64220,
+  "total_tokens": 64266,
+  "ids_csv": "needle_64k_clean_ids.csv",
+  "ids_sha256": "6bbf09ca79071328edd779c09e703ed2129428d403742f3af904121e32f861c2",
+  "probes": [
+    {
+      "marker": "ALPHA",
+      "code": "3847",
+      "depth_pct": 10,
+      "needle_tok_pos": 6520,
+      "logit_pos": 64223,
+      "expect_seq": [
+        18,
+        23,
+        19,
+        22
+      ]
+    },
+    {
+      "marker": "BRAVO",
+      "code": "9215",
+      "depth_pct": 30,
+      "needle_tok_pos": 19319,
+      "logit_pos": 64232,
+      "expect_seq": [
+        24,
+        17,
+        16,
+        20
+      ]
+    },
+    {
+      "marker": "CHARLIE",
+      "code": "6048",
+      "depth_pct": 50,
+      "needle_tok_pos": 32013,
+      "logit_pos": 64242,
+      "expect_seq": [
+        21,
+        15,
+        19,
+        23
+      ]
+    },
+    {
+      "marker": "DELTA",
+      "code": "7391",
+      "depth_pct": 70,
+      "needle_tok_pos": 44933,
+      "logit_pos": 64251,
+      "expect_seq": [
+        22,
+        18,
+        24,
+        16
+      ]
+    },
+    {
+      "marker": "ECHO",
+      "code": "5162",
+      "depth_pct": 90,
+      "needle_tok_pos": 57659,
+      "logit_pos": 64260,
+      "expect_seq": [
+        20,
+        16,
+        21,
+        17
+      ]
+    }
+  ]
+}

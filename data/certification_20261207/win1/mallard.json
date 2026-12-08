@@ -1,0 +1,88 @@
+{
+  "conditions": {
+    "model_path": "models/trunks/obit-mallard-1.0-27b-w4h1024-p1g.goss",
+    "trunk": "w4",
+    "head_tier": "W4_G256",
+    "ctx": 131072,
+    "pool": 40960,
+    "active": 4096,
+    "sparse_prefill": 4096,
+    "dense_eval": false,
+    "ub": 512,
+    "prefill_a4": "all",
+    "prefill_pv": "auto",
+    "prefill_flush": "lazy",
+    "gpu_topk": true,
+    "gpu_prefill_topk": true,
+    "mallard": true,
+    "w8_gqa_mode": "o",
+    "free_vram_mib": 1766
+  },
+  "kld_2k": {
+    "domains": [
+      {"name": "code_2k", "mean_kld": 0.0768787, "p95_kld": 0.27991, "max_kld": 2.71758, "ppl": 4.74987, "top1_ok": 930, "n_pos": 1024},
+      {"name": "prose_2k", "mean_kld": 0.337197, "p95_kld": 2.07662, "max_kld": 10.1138, "ppl": 1.62355, "top1_ok": 903, "n_pos": 1024},
+      {"name": "math_real_2k", "mean_kld": 0.0578002, "p95_kld": 0.218103, "max_kld": 1.33355, "ppl": 2.06902, "top1_ok": 938, "n_pos": 1024}
+    ],
+    "mean_kld": 0.157292,
+    "mean_ppl": 2.81415,
+    "neg_ctrl_ok": null
+  },
+  "longctx_kld": {
+    "tranche": 65536,
+    "match_tail": 128000,
+    "score_len": 512,
+    "prefill_s": 193.408,
+    "prefill_tok_s": 338.848,
+    "prefill_h2d_gib": 0,
+    "decode_tok_s": 21.6979,
+    "ppl": 2.07649,
+    "kld_mean": 0.0656884,
+    "kld_p95": 0.302499,
+    "kld_max": 5.01158,
+    "top1_ok": 467,
+    "miss_pg_per_step": 0,
+    "h2d_mib_per_step": 0
+  },
+  "needles": {
+    "64k": {
+      "passed": 5,
+      "total": 5,
+      "prefill_s": 189.134,
+      "prefill_tok_s": 339.342,
+      "prefill_h2d_gib": 0,
+      "probes": [{"marker": "ALPHA", "depth_pct": 10, "pass": true}, {"marker": "BRAVO", "depth_pct": 30, "pass": true}, {"marker": "CHARLIE", "depth_pct": 50, "pass": true}, {"marker": "DELTA", "depth_pct": 70, "pass": true}, {"marker": "ECHO", "depth_pct": 90, "pass": true}]
+    },
+    "128k": {
+      "passed": 5,
+      "total": 5,
+      "prefill_s": 431.58,
+      "prefill_tok_s": 292.462,
+      "prefill_h2d_gib": 0,
+      "probes": [{"marker": "FOXTROT", "depth_pct": 10, "pass": true}, {"marker": "GOLF", "depth_pct": 30, "pass": true}, {"marker": "HOTEL", "depth_pct": 50, "pass": true}, {"marker": "INDIA", "depth_pct": 70, "pass": true}, {"marker": "JULIET", "depth_pct": 90, "pass": true}]
+    }
+  },
+  "bench_speed": [
+    {
+      "tranche": 4096,
+      "prefill_s": 5.56831,
+      "prefill_tok_s": 735.591,
+      "prefill_h2d_gib": 0,
+      "decode": [{"n": 1, "ms_per_step": 40.4368, "tok_s": 24.7299, "miss_pg_per_step": 0, "h2d_mib_per_step": 0}, {"n": 4, "ms_per_step": 46.2278, "tok_s": 86.528, "miss_pg_per_step": 0, "h2d_mib_per_step": 0}, {"n": 8, "ms_per_step": 55.8675, "tok_s": 143.196, "miss_pg_per_step": 0, "h2d_mib_per_step": 0}]
+    },
+    {
+      "tranche": 16384,
+      "prefill_s": 38.9967,
+      "prefill_tok_s": 420.138,
+      "prefill_h2d_gib": 0,
+      "decode": [{"n": 1, "ms_per_step": 41.1933, "tok_s": 24.2758, "miss_pg_per_step": 0, "h2d_mib_per_step": 0}, {"n": 4, "ms_per_step": 47.5487, "tok_s": 84.1243, "miss_pg_per_step": 0, "h2d_mib_per_step": 0}, {"n": 8, "ms_per_step": 57.7493, "tok_s": 138.53, "miss_pg_per_step": 0, "h2d_mib_per_step": 0}]
+    },
+    {
+      "tranche": 65536,
+      "prefill_s": 193.802,
+      "prefill_tok_s": 338.16,
+      "prefill_h2d_gib": 0,
+      "decode": [{"n": 1, "ms_per_step": 42.9079, "tok_s": 23.3058, "miss_pg_per_step": 0, "h2d_mib_per_step": 0}, {"n": 4, "ms_per_step": 50.9044, "tok_s": 78.5786, "miss_pg_per_step": 0, "h2d_mib_per_step": 0}, {"n": 8, "ms_per_step": 63.5154, "tok_s": 125.954, "miss_pg_per_step": 0, "h2d_mib_per_step": 0}]
+    }
+  ]
+}

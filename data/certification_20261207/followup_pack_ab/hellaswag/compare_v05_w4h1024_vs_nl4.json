@@ -1,0 +1,13 @@
+{
+  "arm_a": "a4_dflash_v05_w4h1024",
+  "arm_b": "nl4-precision",
+  "n": 500,
+  "acc_a_pct": 69.6,
+  "acc_b_pct": 71.2,
+  "delta_b_minus_a_pp": 1.6,
+  "n11": 341,
+  "n10": 7,
+  "n01": 15,
+  "n00": 137,
+  "mcnemar_exact_p": 0.13380050659179688
+}

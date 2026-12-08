@@ -1,0 +1,250 @@
+{
+  "path": "results/quality_sprint_20261128/calib_md_32x2048.bin",
+  "n_seqs": 32,
+  "seq_len": 2048,
+  "total_tokens": 65536,
+  "sha256": "a9c42adbdf501de3bfeb71b00dff0a5521284f59f256f5b33511a3bd871e536f",
+  "domain_counts": {
+    "code": 10,
+    "prose": 10,
+    "json": 6,
+    "math": 6
+  },
+  "eval_16gram_overlap": {
+    "code_2k": 0,
+    "prose_2k": 0,
+    "math_real_2k": 0,
+    "json_real_2k": 0,
+    "canon_2k": 0
+  },
+  "pairwise_16gram_overlap": 0,
+  "hygiene_overlap_vs_v05": {
+    "step1_calib_32x2048": 1
+  },
+  "sequences": [
+    {
+      "seq_index": 0,
+      "domain": "code",
+      "pool_offset": 768,
+      "n_16grams": 1637,
+      "head": " const int4 * gW1 = reinterpret_cast<const int4 *>(W4 + (size_t)(bm + 64 + ld_r)"
+    },
+    {
+      "seq_index": 1,
+      "domain": "prose",
+      "pool_offset": 3008,
+      "n_16grams": 2033,
+      "head": " neck with a brooch which consisted of a single flaming beryl. Boots which exten"
+    },
+    {
+      "seq_index": 2,
+      "domain": "json",
+      "pool_offset": 0,
+      "n_16grams": 1727,
+      "head": "{   \"dependencies\": {     \"@earendil-works/pi-coding-agent\": \"^1.5.2\"   } }   { "
+    },
+    {
+      "seq_index": 3,
+      "domain": "math",
+      "pool_offset": 0,
+      "n_16grams": 2033,
+      "head": " Generating functions and the saddle-point heuristic  When a sequence of numbers"
+    },
+    {
+      "seq_index": 4,
+      "domain": "code",
+      "pool_offset": 3840,
+      "n_16grams": 2031,
+      "head": "int r = 0; r < 4; ++r) {                 const int r0 = bm + ty * 4 + r;        "
+    },
+    {
+      "seq_index": 5,
+      "domain": "prose",
+      "pool_offset": 5056,
+      "n_16grams": 2033,
+      "head": " And good-night, Watson,\" he added, as the wheels of the royal brougham rolled d"
+    },
+    {
+      "seq_index": 6,
+      "domain": "json",
+      "pool_offset": 722688,
+      "n_16grams": 1642,
+      "head": "G-EU.gguf\",     \"gguf_version\": 3,     \"n_tensors\": 770,     \"n_kv\": 54,     \"me"
+    },
+    {
+      "seq_index": 7,
+      "domain": "math",
+      "pool_offset": 2048,
+      "n_16grams": 2033,
+      "head": ". Perturbing the constraint then identifies the multipliers with the derivatives"
+    },
+    {
+      "seq_index": 8,
+      "domain": "code",
+      "pool_offset": 27840,
+      "n_16grams": 1627,
+      "head": " 4);                 al0 = *reinterpret_cast<const int4 *>(A_lo + (size_t)warp *"
+    },
+    {
+      "seq_index": 9,
+      "domain": "prose",
+      "pool_offset": 7104,
+      "n_16grams": 2033,
+      "head": " the gentleman thanking me on the one side and the lady on the other, while the "
+    },
+    {
+      "seq_index": 10,
+      "domain": "json",
+      "pool_offset": 728704,
+      "n_16grams": 1228,
+      "head": "      \"upgraded_tensor_count\": 121,       \"total_trunk_tensor_count\": 400,      "
+    },
+    {
+      "seq_index": 11,
+      "domain": "math",
+      "pool_offset": 4096,
+      "n_16grams": 2033,
+      "head": " the largest possible stretching factor. For the Euclidean norm it equals the la"
+    },
+    {
+      "seq_index": 12,
+      "domain": "code",
+      "pool_offset": 35008,
+      "n_16grams": 1958,
+      "head": " Backward-compat magic inline constexpr uint32_t GOSS_VERSION           = 1u;  /"
+    },
+    {
+      "seq_index": 13,
+      "domain": "prose",
+      "pool_offset": 9152,
+      "n_16grams": 2033,
+      "head": " now.\"  \"He can't lie in the street. May we bring him in, marm?\"  \"Surely. Bring"
+    },
+    {
+      "seq_index": 14,
+      "domain": "json",
+      "pool_offset": 731584,
+      "n_16grams": 740,
+      "head": "        \"name\": \"blk.0.ssm_beta_alpha.weight\",         \"layer\": 0,         \"proj"
+    },
+    {
+      "seq_index": 15,
+      "domain": "math",
+      "pool_offset": 6144,
+      "n_16grams": 2033,
+      "head": " the remainder is dominated by a known quantity, and then to bound the remainder"
+    },
+    {
+      "seq_index": 16,
+      "domain": "code",
+      "pool_offset": 37056,
+      "n_16grams": 1988,
+      "head": "4, 256)     uint64_t file_bytes;            // Exact total file size in bytes (2"
+    },
+    {
+      "seq_index": 17,
+      "domain": "prose",
+      "pool_offset": 11200,
+      "n_16grams": 2033,
+      "head": " the King employed an agent it would certainly be you. And your address had been"
+    },
+    {
+      "seq_index": 18,
+      "domain": "json",
+      "pool_offset": 749120,
+      "n_16grams": 1775,
+      "head": "hf_repo_id\": \"RadixArk/DaisyRose-27B\",     \"hf_commit_sha\": \"64a4ec665091bb0c193"
+    },
+    {
+      "seq_index": 19,
+      "domain": "math",
+      "pool_offset": 8192,
+      "n_16grams": 2033,
+      "head": " condition number for the summation. Compensated summation reduces the worst cas"
+    },
+    {
+      "seq_index": 20,
+      "domain": "code",
+      "pool_offset": 42112,
+      "n_16grams": 2013,
+      "head": "_fixed_size > 0`) turns a bandwidth-bound wave into a latency-stalled memory bot"
+    },
+    {
+      "seq_index": 21,
+      "domain": "prose",
+      "pool_offset": 13248,
+      "n_16grams": 2033,
+      "head": " won't insult your intelligence by telling you how I read that, especially as, r"
+    },
+    {
+      "seq_index": 22,
+      "domain": "json",
+      "pool_offset": 754176,
+      "n_16grams": 1138,
+      "head": "5.9178,         \"plus_ms_n1\": 0.6493,         \"plus_ms_n8\": 0.5244       }     }"
+    },
+    {
+      "seq_index": 23,
+      "domain": "math",
+      "pool_offset": 10240,
+      "n_16grams": 2033,
+      "head": " is solvable by radicals over F if and only if its splitting field embeds in a t"
+    },
+    {
+      "seq_index": 24,
+      "domain": "code",
+      "pool_offset": 46976,
+      "n_16grams": 1908,
+      "head": "96,  5120, 48, false},         {\"attn_k\",           1024,  5120, 16, false},    "
+    },
+    {
+      "seq_index": 25,
+      "domain": "prose",
+      "pool_offset": 15296,
+      "n_16grams": 2033,
+      "head": " they were--straw, lemon, orange, brick, Irish-setter, liver, clay; but, as Spau"
+    },
+    {
+      "seq_index": 26,
+      "domain": "code",
+      "pool_offset": 54272,
+      "n_16grams": 1362,
+      "head": "_cpu_fp32_to_fp32,         .vec_dot                  = (ggml_vec_dot_t) ggml_vec"
+    },
+    {
+      "seq_index": 27,
+      "domain": "prose",
+      "pool_offset": 17344,
+      "n_16grams": 2033,
+      "head": " client, flushing up to the roots of his flaming head. \"If you can do nothing be"
+    },
+    {
+      "seq_index": 28,
+      "domain": "code",
+      "pool_offset": 56768,
+      "n_16grams": 2025,
+      "head": ") {     return &type_traits_cpu[type]; }  // // Threading defs //  typedef pthre"
+    },
+    {
+      "seq_index": 29,
+      "domain": "prose",
+      "pool_offset": 19392,
+      "n_16grams": 2033,
+      "head": " and west. The roadway was blocked with the immense stream of commerce flowing i"
+    },
+    {
+      "seq_index": 30,
+      "domain": "code",
+      "pool_offset": 58816,
+      "n_16grams": 1609,
+      "head": "sys/devices/system/node/node%u\", g_state.numa.n_nodes);         GGML_ASSERT(rv >"
+    },
+    {
+      "seq_index": 31,
+      "domain": "prose",
+      "pool_offset": 21440,
+      "n_16grams": 2033,
+      "head": ", earth-smelling passage, and so, after opening a third door, into a huge vault "
+    }
+  ]
+}

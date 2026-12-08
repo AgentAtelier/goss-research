@@ -1,0 +1,974 @@
+{
+  "_ZN4goss15mmvq_w4_g256_n1EPKiPK6__halfS1_S1_PKfPfii": {
+    "object": "kernels_linear.o",
+    "vgpr": 31,
+    "sgpr": 22,
+    "lds_bytes": 0,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss20mmvq_w4_g256_n1_dualEPKiPK6__halfPfS1_S4_S5_S1_S1_PKfii": {
+    "object": "kernels_linear.o",
+    "vgpr": 31,
+    "sgpr": 29,
+    "lds_bytes": 0,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss19mmvq_w4_g256_n1_qkvEPKiPK6__halfPfiS1_S4_S5_iS1_S4_S5_iS1_S1_PKfi": {
+    "object": "kernels_linear.o",
+    "vgpr": 31,
+    "sgpr": 21,
+    "lds_bytes": 0,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss23mmvq_w4_g256_n1_splitk2EPKiPK6__halfS1_S1_PKfPfii": {
+    "object": "kernels_linear.o",
+    "vgpr": 27,
+    "sgpr": 22,
+    "lds_bytes": 32,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss22mmvq_w4_g256_n1_smallmEPKiPK6__halfS1_S1_PKfPfii": {
+    "object": "kernels_linear.o",
+    "vgpr": 26,
+    "sgpr": 24,
+    "lds_bytes": 32,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss14mmvq_w8_row_n1EPKiPKfS1_S3_Pfii": {
+    "object": "kernels_linear.o",
+    "vgpr": 19,
+    "sgpr": 22,
+    "lds_bytes": 0,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss26mmvq_w4_g256_smalln_smallmILi4EEEvPKiPK6__halfS2_S2_PKfPfiii": {
+    "object": "kernels_linear.o",
+    "vgpr": 33,
+    "sgpr": 29,
+    "lds_bytes": 128,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss26mmvq_w4_g256_smalln_smallmILi8EEEvPKiPK6__halfS2_S2_PKfPfiii": {
+    "object": "kernels_linear.o",
+    "vgpr": 37,
+    "sgpr": 42,
+    "lds_bytes": 256,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss27mmvq_w4_g256_smalln_splitk2ILi4EEEvPKiPK6__halfS2_S2_PKfPfiii": {
+    "object": "kernels_linear.o",
+    "vgpr": 58,
+    "sgpr": 26,
+    "lds_bytes": 8320,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss27mmvq_w4_g256_smalln_splitk2ILi8EEEvPKiPK6__halfS2_S2_PKfPfiii": {
+    "object": "kernels_linear.o",
+    "vgpr": 74,
+    "sgpr": 26,
+    "lds_bytes": 16640,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss19mmvq_w4_g256_smallnILi4EEEvPKiPK6__halfS2_S2_PKfPfiii": {
+    "object": "kernels_linear.o",
+    "vgpr": 66,
+    "sgpr": 26,
+    "lds_bytes": 4096,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss19mmvq_w4_g256_smallnILi8EEEvPKiPK6__halfS2_S2_PKfPfiii": {
+    "object": "kernels_linear.o",
+    "vgpr": 110,
+    "sgpr": 26,
+    "lds_bytes": 8192,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss18gemm_w4_g256_32x16ILb0EEEvPKiS2_S2_PK6__halfPKfPfiii": {
+    "object": "kernels_linear.o",
+    "vgpr": 68,
+    "sgpr": 22,
+    "lds_bytes": 4864,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss18gemm_w4_g256_32x16ILb1EEEvPKiS2_S2_PK6__halfPKfPfiii": {
+    "object": "kernels_linear.o",
+    "vgpr": 59,
+    "sgpr": 27,
+    "lds_bytes": 4864,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss19gemm_w4_g256_1p_8x4ILb0EEEvPKiS2_S2_PK6__halfPKfPfiii": {
+    "object": "kernels_linear.o",
+    "vgpr": 158,
+    "sgpr": 25,
+    "lds_bytes": 17152,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss19gemm_w4_g256_1p_8x4ILb1EEEvPKiS2_S2_PK6__halfPKfPfiii": {
+    "object": "kernels_linear.o",
+    "vgpr": 155,
+    "sgpr": 32,
+    "lds_bytes": 17152,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss22mmvq_w8_row_n1_splitk2ILb1EEEvPKiPKfS2_S4_Pfii": {
+    "object": "kernels_linear.o",
+    "vgpr": 20,
+    "sgpr": 22,
+    "lds_bytes": 32,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss26mmvq_w8_row_smalln_splitk2ILi4ELb1EEEvPKiPKfS2_S4_Pfiii": {
+    "object": "kernels_linear.o",
+    "vgpr": 36,
+    "sgpr": 24,
+    "lds_bytes": 4224,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss26mmvq_w8_row_smalln_splitk2ILi8ELb1EEEvPKiPKfS2_S4_Pfiii": {
+    "object": "kernels_linear.o",
+    "vgpr": 55,
+    "sgpr": 24,
+    "lds_bytes": 8448,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss18mmvq_w8_row_smallnILi4EEEvPKiPKfS2_S4_Pfiii": {
+    "object": "kernels_linear.o",
+    "vgpr": 41,
+    "sgpr": 24,
+    "lds_bytes": 2048,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss18mmvq_w8_row_smallnILi8EEEvPKiPKfS2_S4_Pfiii": {
+    "object": "kernels_linear.o",
+    "vgpr": 68,
+    "sgpr": 24,
+    "lds_bytes": 4096,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss24mmvq_w4_g256_smalln_dualILi4EEEvPKiPK6__halfPfS2_S5_S6_S2_S2_PKfiii": {
+    "object": "kernels_linear.o",
+    "vgpr": 66,
+    "sgpr": 31,
+    "lds_bytes": 4096,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss24mmvq_w4_g256_smalln_dualILi8EEEvPKiPK6__halfPfS2_S5_S6_S2_S2_PKfiii": {
+    "object": "kernels_linear.o",
+    "vgpr": 110,
+    "sgpr": 31,
+    "lds_bytes": 8192,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss23mmvq_w4_g256_smalln_qkvILi4EEEvPKiPK6__halfPfiS2_S5_S6_iS2_S5_S6_iS2_S2_PKfii": {
+    "object": "kernels_linear.o",
+    "vgpr": 66,
+    "sgpr": 26,
+    "lds_bytes": 4096,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss23mmvq_w4_g256_smalln_qkvILi8EEEvPKiPK6__halfPfiS2_S5_S6_iS2_S5_S6_iS2_S2_PKfii": {
+    "object": "kernels_linear.o",
+    "vgpr": 110,
+    "sgpr": 26,
+    "lds_bytes": 8192,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss34quant_swiglu_h1024_a8_split_kernelEPKfS1_PiS2_PfP6__halfiij": {
+    "object": "kernels_fused.o",
+    "vgpr": 51,
+    "sgpr": 30,
+    "lds_bytes": 4128,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss27quant_rmsnorm_a8_row_kernelEPKfS1_PiPfii": {
+    "object": "kernels_fused.o",
+    "vgpr": 37,
+    "sgpr": 34,
+    "lds_bytes": 32,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss33quant_rmsnorm_a8_split_row_kernelEPKfS1_PiS2_Pfii": {
+    "object": "kernels_fused.o",
+    "vgpr": 36,
+    "sgpr": 34,
+    "lds_bytes": 32,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss31quant_add_output_norm_a8_kernelEPfPKfS2_PiS0_ii": {
+    "object": "kernels_fused.o",
+    "vgpr": 50,
+    "sgpr": 34,
+    "lds_bytes": 32,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss37quant_add_output_norm_a8_split_kernelEPfPKfS2_PiS3_S0_ii": {
+    "object": "kernels_fused.o",
+    "vgpr": 49,
+    "sgpr": 34,
+    "lds_bytes": 32,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss26vec_add_inplace_f32_kernelEPfPKfm": {
+    "object": "kernels_fused.o",
+    "vgpr": 14,
+    "sgpr": 13,
+    "lds_bytes": 0,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss26copy_dflash_tap_f32_kernelEPKfPfiii": {
+    "object": "kernels_fused.o",
+    "vgpr": 6,
+    "sgpr": 14,
+    "lds_bytes": 0,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss17argmax_f32_kernelEPKfPii": {
+    "object": "kernels_fused.o",
+    "vgpr": 7,
+    "sgpr": 14,
+    "lds_bytes": 64,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss35quant_rmsnorm_h1024_a8_split_kernelILi5EEEvPKfS2_PiS3_Pfij": {
+    "object": "kernels_fused.o",
+    "vgpr": 57,
+    "sgpr": 20,
+    "lds_bytes": 4128,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss35quant_rmsnorm_h1024_a8_split_kernelILi6EEEvPKfS2_PiS3_Pfij": {
+    "object": "kernels_fused.o",
+    "vgpr": 60,
+    "sgpr": 20,
+    "lds_bytes": 4128,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss35quant_rmsnorm_h1024_a8_split_kernelILi1EEEvPKfS2_PiS3_Pfij": {
+    "object": "kernels_fused.o",
+    "vgpr": 20,
+    "sgpr": 18,
+    "lds_bytes": 4128,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss39quant_add_rmsnorm_h1024_a8_split_kernelILi5EEEvPfPKfS3_PiS4_S1_ij": {
+    "object": "kernels_fused.o",
+    "vgpr": 66,
+    "sgpr": 20,
+    "lds_bytes": 4128,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss40quant_postgate_gdn_h1024_a8_split_kernelILi6EEEvPKfS2_S2_PiS3_Pfiiij": {
+    "object": "kernels_fused.o",
+    "vgpr": 61,
+    "sgpr": 22,
+    "lds_bytes": 4128,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss40quant_postgate_gqa_h1024_a8_split_kernelILi6EEEvPKfS2_PiS3_Pfiiij": {
+    "object": "kernels_fused.o",
+    "vgpr": 60,
+    "sgpr": 28,
+    "lds_bytes": 4128,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss33quant_swiglu_h1024_a4_g256_kernelEPKfS1_PiP6__halfiij": {
+    "object": "kernels_prefill_a4.o",
+    "vgpr": 50,
+    "sgpr": 28,
+    "lds_bytes": 4128,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss24gemm_w4a4_g256_1p_8x4_dbILb0EEEvPKiS2_PK6__halfS5_Pfiii": {
+    "object": "kernels_prefill_a4.o",
+    "vgpr": 122,
+    "sgpr": 22,
+    "lds_bytes": 25600,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss24gemm_w4a4_g256_1p_8x4_dbILb1EEEvPKiS2_PK6__halfS5_Pfiii": {
+    "object": "kernels_prefill_a4.o",
+    "vgpr": 124,
+    "sgpr": 38,
+    "lds_bytes": 25600,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss34quant_rmsnorm_h1024_a4_g256_kernelILi5EEEvPKfS2_PiP6__halfij": {
+    "object": "kernels_prefill_a4.o",
+    "vgpr": 57,
+    "sgpr": 20,
+    "lds_bytes": 4128,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss38quant_add_rmsnorm_h1024_a4_g256_kernelILi5EEEvPfPKfS3_PiP6__halfij": {
+    "object": "kernels_prefill_a4.o",
+    "vgpr": 66,
+    "sgpr": 20,
+    "lds_bytes": 4128,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss39quant_postgate_gdn_h1024_a4_g256_kernelILi6EEEvPKfS2_S2_PiP6__halfiiij": {
+    "object": "kernels_prefill_a4.o",
+    "vgpr": 55,
+    "sgpr": 24,
+    "lds_bytes": 4128,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss39quant_postgate_gqa_h1024_a4_g256_kernelILi6EEEvPKfS2_PiP6__halfiiij": {
+    "object": "kernels_prefill_a4.o",
+    "vgpr": 44,
+    "sgpr": 26,
+    "lds_bytes": 4128,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss26gdn_conv1d_silu_f32_kernelEPKfS1_PfS2_iii": {
+    "object": "kernels_seq.o",
+    "vgpr": 21,
+    "sgpr": 14,
+    "lds_bytes": 0,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss35gdn_conv1d_silu_readonly_f32_kernelEPKfS1_S1_PfS2_iii": {
+    "object": "kernels_seq.o",
+    "vgpr": 20,
+    "sgpr": 18,
+    "lds_bytes": 0,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss32gdn_conv1d_commit_all_f32_kernelEPhmPKhmmii": {
+    "object": "kernels_seq.o",
+    "vgpr": 8,
+    "sgpr": 18,
+    "lds_bytes": 0,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss24gdn_recurrent_f32_kernelEPKfS1_S1_S1_PfS2_iiii": {
+    "object": "kernels_seq.o",
+    "vgpr": 78,
+    "sgpr": 38,
+    "lds_bytes": 0,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss30gdn_verify_readonly_f32_kernelEPKfS1_S1_S1_S1_PfS2_S2_S2_S2_iiii": {
+    "object": "kernels_seq.o",
+    "vgpr": 74,
+    "sgpr": 52,
+    "lds_bytes": 0,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss27gdn_s_commit_all_f32_kernelEPhmmPKhmmmmmiii": {
+    "object": "kernels_seq.o",
+    "vgpr": 44,
+    "sgpr": 30,
+    "lds_bytes": 0,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss27gdn_prep_qk_norm_f32_kernelEPKfPfS2_iii": {
+    "object": "kernels_seq.o",
+    "vgpr": 12,
+    "sgpr": 18,
+    "lds_bytes": 32,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss30gdn_chunked_prep_tp_f32_kernelEPKfS1_S1_S1_S1_PfS2_S2_S2_iii": {
+    "object": "kernels_seq.o",
+    "vgpr": 40,
+    "sgpr": 30,
+    "lds_bytes": 20736,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss28gdn_chunked_state_f32_kernelEPKfS1_S1_S1_S1_S1_S1_PfS2_iiii": {
+    "object": "kernels_seq.o",
+    "vgpr": 109,
+    "sgpr": 31,
+    "lds_bytes": 32768,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss29gqa_attn_decode_reduce_kernelEPKfPfi": {
+    "object": "kernels_seq.o",
+    "vgpr": 10,
+    "sgpr": 14,
+    "lds_bytes": 0,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss36gqa_flash_prefill_q8q8_fp32pv_kernelEPKfPKaPK6__halfS3_S6_Pfiiiii": {
+    "object": "kernels_seq.o",
+    "vgpr": 106,
+    "sgpr": 29,
+    "lds_bytes": 32768,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss26gqa_q_norm_rope_f32_kernelILb1EEEvPKfS2_PfiiiPKi": {
+    "object": "kernels_seq.o",
+    "vgpr": 17,
+    "sgpr": 18,
+    "lds_bytes": 1056,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss26gqa_q_norm_rope_f32_kernelILb0EEEvPKfS2_PfiiiPKi": {
+    "object": "kernels_seq.o",
+    "vgpr": 17,
+    "sgpr": 17,
+    "lds_bytes": 1056,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss29gqa_kv_norm_rope_store_kernelILi1ELb1EEEvPKfS2_S2_PaP6__halfPjS3_S5_S5_S5_iiiiPKi": {
+    "object": "kernels_seq.o",
+    "vgpr": 20,
+    "sgpr": 26,
+    "lds_bytes": 1056,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss29gqa_kv_norm_rope_store_kernelILi1ELb0EEEvPKfS2_S2_PaP6__halfPjS3_S5_S5_S5_iiiiPKi": {
+    "object": "kernels_seq.o",
+    "vgpr": 20,
+    "sgpr": 26,
+    "lds_bytes": 1056,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss29gqa_kv_norm_rope_store_kernelILi2ELb1EEEvPKfS2_S2_PaP6__halfPjS3_S5_S5_S5_iiiiPKi": {
+    "object": "kernels_seq.o",
+    "vgpr": 21,
+    "sgpr": 22,
+    "lds_bytes": 1056,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss29gqa_kv_norm_rope_store_kernelILi2ELb0EEEvPKfS2_S2_PaP6__halfPjS3_S5_S5_S5_iiiiPKi": {
+    "object": "kernels_seq.o",
+    "vgpr": 21,
+    "sgpr": 22,
+    "lds_bytes": 1056,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss29gqa_kv_norm_rope_store_kernelILi0ELb1EEEvPKfS2_S2_PaP6__halfPjS3_S5_S5_S5_iiiiPKi": {
+    "object": "kernels_seq.o",
+    "vgpr": 20,
+    "sgpr": 18,
+    "lds_bytes": 1056,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss29gqa_kv_norm_rope_store_kernelILi0ELb0EEEvPKfS2_S2_PaP6__halfPjS3_S5_S5_S5_iiiiPKi": {
+    "object": "kernels_seq.o",
+    "vgpr": 20,
+    "sgpr": 16,
+    "lds_bytes": 1056,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss29gqa_attn_decode_splitk_kernelILi1ELb1EEEvPKfPKaPK6__halfPKjS4_S7_S7_S7_PfiiiiPKi": {
+    "object": "kernels_seq.o",
+    "vgpr": 50,
+    "sgpr": 25,
+    "lds_bytes": 8256,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss29gqa_attn_decode_splitk_kernelILi1ELb0EEEvPKfPKaPK6__halfPKjS4_S7_S7_S7_PfiiiiPKi": {
+    "object": "kernels_seq.o",
+    "vgpr": 50,
+    "sgpr": 25,
+    "lds_bytes": 8256,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss29gqa_attn_decode_splitk_kernelILi2ELb1EEEvPKfPKaPK6__halfPKjS4_S7_S7_S7_PfiiiiPKi": {
+    "object": "kernels_seq.o",
+    "vgpr": 50,
+    "sgpr": 22,
+    "lds_bytes": 8256,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss29gqa_attn_decode_splitk_kernelILi2ELb0EEEvPKfPKaPK6__halfPKjS4_S7_S7_S7_PfiiiiPKi": {
+    "object": "kernels_seq.o",
+    "vgpr": 50,
+    "sgpr": 22,
+    "lds_bytes": 8256,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss29gqa_attn_decode_splitk_kernelILi0ELb1EEEvPKfPKaPK6__halfPKjS4_S7_S7_S7_PfiiiiPKi": {
+    "object": "kernels_seq.o",
+    "vgpr": 37,
+    "sgpr": 23,
+    "lds_bytes": 8256,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss29gqa_attn_decode_splitk_kernelILi0ELb0EEEvPKfPKaPK6__halfPKjS4_S7_S7_S7_PfiiiiPKi": {
+    "object": "kernels_seq.o",
+    "vgpr": 37,
+    "sgpr": 23,
+    "lds_bytes": 8256,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss24gqa_flash_prefill_kernelILb1EEEvPKfPKaPK6__halfPKjS7_S7_S7_Pfiiiii": {
+    "object": "kernels_seq.o",
+    "vgpr": 120,
+    "sgpr": 27,
+    "lds_bytes": 32768,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss24gqa_flash_prefill_kernelILb0EEEvPKfPKaPK6__halfPKjS7_S7_S7_Pfiiiii": {
+    "object": "kernels_seq.o",
+    "vgpr": 106,
+    "sgpr": 25,
+    "lds_bytes": 32768,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss22gqa_attn_causal_kernelILi1ELb1EEEvPKfPKaPK6__halfPKjS4_S7_S7_S7_PfiiiiPKi": {
+    "object": "kernels_seq.o",
+    "vgpr": 50,
+    "sgpr": 25,
+    "lds_bytes": 8256,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss22gqa_attn_causal_kernelILi1ELb0EEEvPKfPKaPK6__halfPKjS4_S7_S7_S7_PfiiiiPKi": {
+    "object": "kernels_seq.o",
+    "vgpr": 50,
+    "sgpr": 25,
+    "lds_bytes": 8256,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss22gqa_attn_causal_kernelILi2ELb1EEEvPKfPKaPK6__halfPKjS4_S7_S7_S7_PfiiiiPKi": {
+    "object": "kernels_seq.o",
+    "vgpr": 50,
+    "sgpr": 22,
+    "lds_bytes": 8256,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss22gqa_attn_causal_kernelILi2ELb0EEEvPKfPKaPK6__halfPKjS4_S7_S7_S7_PfiiiiPKi": {
+    "object": "kernels_seq.o",
+    "vgpr": 50,
+    "sgpr": 22,
+    "lds_bytes": 8256,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss22gqa_attn_causal_kernelILi0ELb1EEEvPKfPKaPK6__halfPKjS4_S7_S7_S7_PfiiiiPKi": {
+    "object": "kernels_seq.o",
+    "vgpr": 37,
+    "sgpr": 23,
+    "lds_bytes": 8256,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss22gqa_attn_causal_kernelILi0ELb0EEEvPKfPKaPK6__halfPKjS4_S7_S7_S7_PfiiiiPKi": {
+    "object": "kernels_seq.o",
+    "vgpr": 37,
+    "sgpr": 23,
+    "lds_bytes": 8256,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss25dflash_rmsnorm_f32_kernelEPKfS1_Pfif": {
+    "object": "kernels_dflash.o",
+    "vgpr": 14,
+    "sgpr": 18,
+    "lds_bytes": 32,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss24dflash_swiglu_f32_kernelEPKfS1_Pfi": {
+    "object": "kernels_dflash.o",
+    "vgpr": 34,
+    "sgpr": 9,
+    "lds_bytes": 0,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss31dflash_qk_norm_mrope_f32_kernelEPfS0_PKfS2_iiiif": {
+    "object": "kernels_dflash.o",
+    "vgpr": 16,
+    "sgpr": 18,
+    "lds_bytes": 528,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss37dflash_kv_norm_mrope_store_f16_kernelEPKfS1_S1_P6__halfS3_iiiif": {
+    "object": "kernels_dflash.o",
+    "vgpr": 18,
+    "sgpr": 22,
+    "lds_bytes": 528,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss26dflash_swa_attn_f16_kernelEPKfS1_S1_PK6__halfS4_Pfiiiiiiii": {
+    "object": "kernels_dflash.o",
+    "vgpr": 27,
+    "sgpr": 29,
+    "lds_bytes": 4160,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss27dflash_topk16_stage1_kernelEPKfPfPii": {
+    "object": "kernels_dflash.o",
+    "vgpr": 11,
+    "sgpr": 22,
+    "lds_bytes": 16960,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss27dflash_topk16_stage2_kernelEPKfPKiPiPf": {
+    "object": "kernels_dflash.o",
+    "vgpr": 45,
+    "sgpr": 29,
+    "lds_bytes": 8352,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss28dflash_selector_score_kernelEPKiPK6__halfS1_S4_PKfS1_S6_Pfiii": {
+    "object": "kernels_dflash.o",
+    "vgpr": 27,
+    "sgpr": 32,
+    "lds_bytes": 1024,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss23mmvq_q4_0_smalln_smallmILi1EEEvPKiPK6__halfPKfPfiii": {
+    "object": "kernels_dflash.o",
+    "vgpr": 24,
+    "sgpr": 22,
+    "lds_bytes": 32,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss23mmvq_q4_0_smalln_smallmILi4EEEvPKiPK6__halfPKfPfiii": {
+    "object": "kernels_dflash.o",
+    "vgpr": 38,
+    "sgpr": 32,
+    "lds_bytes": 128,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss23mmvq_q4_0_smalln_smallmILi8EEEvPKiPK6__halfPKfPfiii": {
+    "object": "kernels_dflash.o",
+    "vgpr": 50,
+    "sgpr": 47,
+    "lds_bytes": 256,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss16mmvq_q4_0_smallnILi1ELb1EEEvPKiPK6__halfPKfPfiiiii": {
+    "object": "kernels_dflash.o",
+    "vgpr": 87,
+    "sgpr": 22,
+    "lds_bytes": 2048,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss16mmvq_q4_0_smallnILi4ELb1EEEvPKiPK6__halfPKfPfiiiii": {
+    "object": "kernels_dflash.o",
+    "vgpr": 86,
+    "sgpr": 22,
+    "lds_bytes": 8192,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss16mmvq_q4_0_smallnILi8ELb1EEEvPKiPK6__halfPKfPfiiiii": {
+    "object": "kernels_dflash.o",
+    "vgpr": 103,
+    "sgpr": 22,
+    "lds_bytes": 16384,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss16mmvq_q4_0_smallnILi1ELb0EEEvPKiPK6__halfPKfPfiiiii": {
+    "object": "kernels_dflash.o",
+    "vgpr": 87,
+    "sgpr": 22,
+    "lds_bytes": 2048,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss16mmvq_q4_0_smallnILi4ELb0EEEvPKiPK6__halfPKfPfiiiii": {
+    "object": "kernels_dflash.o",
+    "vgpr": 86,
+    "sgpr": 22,
+    "lds_bytes": 8192,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss16mmvq_q4_0_smallnILi8ELb0EEEvPKiPK6__halfPKfPfiiiii": {
+    "object": "kernels_dflash.o",
+    "vgpr": 103,
+    "sgpr": 22,
+    "lds_bytes": 16384,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss21mmvq_q4_0_smalln_dualILi4EEEvPKiPK6__halfPfS2_S5_S6_PKfiii": {
+    "object": "kernels_dflash.o",
+    "vgpr": 86,
+    "sgpr": 30,
+    "lds_bytes": 8192,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss21mmvq_q4_0_smalln_dualILi8EEEvPKiPK6__halfPfS2_S5_S6_PKfiii": {
+    "object": "kernels_dflash.o",
+    "vgpr": 103,
+    "sgpr": 30,
+    "lds_bytes": 16384,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss20mmvq_q4_0_smalln_qkvILi4EEEvPKiPK6__halfPfiS2_S5_S6_iS2_S5_S6_iPKfii": {
+    "object": "kernels_dflash.o",
+    "vgpr": 86,
+    "sgpr": 18,
+    "lds_bytes": 8192,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss20mmvq_q4_0_smalln_qkvILi8EEEvPKiPK6__halfPfiS2_S5_S6_iS2_S5_S6_iPKfii": {
+    "object": "kernels_dflash.o",
+    "vgpr": 103,
+    "sgpr": 18,
+    "lds_bytes": 16384,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss23dflash2_conv_f32_kernelILb0EEEvPKfS2_S2_S2_Pfiiiiii": {
+    "object": "kernels_dflash.o",
+    "vgpr": 12,
+    "sgpr": 29,
+    "lds_bytes": 0,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss23dflash2_conv_f32_kernelILb1EEEvPKfS2_S2_S2_Pfiiiiii": {
+    "object": "kernels_dflash.o",
+    "vgpr": 13,
+    "sgpr": 31,
+    "lds_bytes": 0,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss12_GLOBAL__N_140gqa_kv_norm_rope_store_paged_q8q8_kernelEPKfS2_S2_PNS_14GossKvPageQ8Q8EPKiiiiiii": {
+    "object": "kernels_paged_kv.o",
+    "vgpr": 20,
+    "sgpr": 22,
+    "lds_bytes": 1056,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss12_GLOBAL__N_133build_page_mean_paged_q8q8_kernelEPKNS_14GossKvPageQ8Q8EPK15HIP_vector_typeIiLj2EEP6__halfiii": {
+    "object": "kernels_paged_kv.o",
+    "vgpr": 23,
+    "sgpr": 18,
+    "lds_bytes": 0,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss12_GLOBAL__N_126score_pages_meankey_kernelEPKfPK6__halfPfiiiii": {
+    "object": "kernels_paged_kv.o",
+    "vgpr": 15,
+    "sgpr": 23,
+    "lds_bytes": 24,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss12_GLOBAL__N_133gqa_attn_paged_q8q8_splitk_kernelEPKfPKNS_14GossKvPageQ8Q8EPK15HIP_vector_typeIiLj2EEPfiiiiii": {
+    "object": "kernels_paged_kv.o",
+    "vgpr": 36,
+    "sgpr": 27,
+    "lds_bytes": 8256,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss12_GLOBAL__N_128gqa_attn_paged_reduce_kernelEPKfPfi": {
+    "object": "kernels_paged_kv.o",
+    "vgpr": 10,
+    "sgpr": 14,
+    "lds_bytes": 0,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  },
+  "_ZN4goss12_GLOBAL__N_142gqa_flash_prefill_paged_q8q8_fp32pv_kernelEPKfPKNS_14GossKvPageQ8Q8EPK15HIP_vector_typeIiLj2EEPfSA_iiiiiiiiii": {
+    "object": "kernels_paged_kv.o",
+    "vgpr": 106,
+    "sgpr": 38,
+    "lds_bytes": 32768,
+    "scr": 0,
+    "vspill": 0,
+    "sspill": 0
+  }
+}

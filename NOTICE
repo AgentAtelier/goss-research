@@ -1,0 +1,16 @@
+# Third-Party Notices & Provenance (`goss-research`)
+
+This repository contains original research documentation, scripts, experimental measurements, and selected clean-room evaluation/calibration corpora from the Goss project.
+
+## Licensing Summary
+
+- **Original scripts and tools (`tools/`):** MIT License (see `LICENSE`).
+- **Original documentation, SVG figures, `experiments.jsonl`, authored text (`math_real_2k.bin`, `if_holdout.jsonl`), and original experimental measurements (`data/certification_20261207/`, `data/historical_v1/`):** CC-BY-4.0 (see `LICENSE`).
+- **Third-party excerpts in `data/corpora/`:**
+  - `corpus_ext_131k_ids.csv`, `calib_md_32x2048.bin`, and clean-room `needle_*_clean_ids.csv` include tokenized excerpts from [`llama.cpp`](https://github.com/ggml-org/llama.cpp) (MIT License, Copyright (c) 2023-2026 The ggml authors) and *The Adventures of Sherlock Holmes* (Project Gutenberg #1661, Public Domain).
+  - Upstream benchmarks (HumanEval, IFBench, HellaSwag, GPQA Diamond) are **not** redistributed raw here (except HumanEval prompt/completion records in `win4/a4_humaneval/responses.jsonl`, MIT). Raw GPQA Diamond questions are intentionally omitted.
+- **No model weights are included in this repository.** The flagship packed model is hosted separately under Apache-2.0 at `https://huggingface.co/AgentAtelier/Qwen3.8-27b-rx6800`, derived from `RadixArk/DaisyRose-27B` (Apache-2.0, finetune of `Qwen/Qwen3.8-27B`) and a local pruned Q4_0 DFlash2 GGUF (closest identified public upstream: `z-lab/Qwen3.8-27B-DFlash2`, Apache-2.0; exact source checkpoint SHA unrecorded).
+
+## Trademarks & Independence
+
+AMD, Radeon, and ROCm are trademarks of Advanced Micro Devices, Inc. Qwen is a trademark of its respective owner. Goss is an independent open research project and is not affiliated with or endorsed by AMD, RadixArk, or the Qwen team.

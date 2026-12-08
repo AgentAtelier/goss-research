@@ -1,0 +1,1063 @@
+{
+  "schema_version": 1,
+  "run_dir": "evaluation/v11_holdout/runs/full84_v10_vs_iq4xs",
+  "manifest": {
+    "file_count": 128,
+    "task_counts": {
+      "instruction_following": 60,
+      "code": 24,
+      "total": 84
+    },
+    "version_stamp": "v1.1-P2-holdout-sealed"
+  },
+  "prompt_token_parity": {
+    "n_keys": 84,
+    "delta_max": 0,
+    "mismatches": [],
+    "verdict": "PASS"
+  },
+  "truncation_correction": {
+    "max_tokens": 24576,
+    "relabelled_rows": {
+      "goss_v10_xhigh": [],
+      "buildr6_iq4xs_xhigh": [
+        "c06_lru_ttl",
+        "c09_sliding_median",
+        "c10_query_string",
+        "c12_json_validate",
+        "c13_spsc_ring",
+        "c15_varint",
+        "c20_raii_handle"
+      ]
+    },
+    "note": "finish_reason=stop rows at the token cap are regraded to truncated; pass/fail is unchanged"
+  },
+  "arms": {
+    "goss_v10_xhigh": {
+      "if": {
+        "n": 60,
+        "passed": 60,
+        "pass_rate": 1.0,
+        "wilson95_low": 0.939826,
+        "wilson95_high": 1.0,
+        "mean_tokens": 716.417,
+        "median_tokens": 404.5,
+        "truncation_rate": 0.0,
+        "unclosed_think_rate": 0.0,
+        "mean_decode_tok_s": 71.407,
+        "mean_avg_k": 4.0444,
+        "mean_accept_rate": 0.391759,
+        "grade_status": {},
+        "path_remapped": 0
+      },
+      "code": {
+        "n": 24,
+        "passed": 6,
+        "pass_rate": 0.25,
+        "wilson95_low": 0.119992,
+        "wilson95_high": 0.448998,
+        "mean_tokens": 16701.792,
+        "median_tokens": 16863.5,
+        "truncation_rate": 0.291667,
+        "unclosed_think_rate": 0.291667,
+        "mean_decode_tok_s": 59.543,
+        "mean_avg_k": 3.5792,
+        "mean_accept_rate": 0.334111,
+        "grade_status": {
+          "pass": 6,
+          "patch_unmatched": 3,
+          "test_fail": 4,
+          "truncated": 6,
+          "compile_fail": 5
+        },
+        "path_remapped": 13
+      },
+      "code_python": {
+        "n": 12,
+        "passed": 6,
+        "pass_rate": 0.5,
+        "wilson95_low": 0.253778,
+        "wilson95_high": 0.746222,
+        "mean_tokens": 13781.083,
+        "median_tokens": 14187.5,
+        "truncation_rate": 0.25,
+        "unclosed_think_rate": 0.25,
+        "mean_decode_tok_s": 61.876,
+        "mean_avg_k": 3.6251,
+        "mean_accept_rate": 0.339065,
+        "grade_status": {
+          "pass": 6,
+          "patch_unmatched": 1,
+          "test_fail": 3,
+          "truncated": 2
+        },
+        "path_remapped": 7
+      },
+      "code_cpp": {
+        "n": 12,
+        "passed": 0,
+        "pass_rate": 0.0,
+        "wilson95_low": 0.0,
+        "wilson95_high": 0.242501,
+        "mean_tokens": 19622.5,
+        "median_tokens": 20564.5,
+        "truncation_rate": 0.333333,
+        "unclosed_think_rate": 0.333333,
+        "mean_decode_tok_s": 57.209,
+        "mean_avg_k": 3.5333,
+        "mean_accept_rate": 0.329157,
+        "grade_status": {
+          "truncated": 4,
+          "patch_unmatched": 2,
+          "compile_fail": 5,
+          "test_fail": 1
+        },
+        "path_remapped": 6
+      },
+      "combined": {
+        "n": 84,
+        "passed": 66,
+        "pass_rate": 0.785714,
+        "wilson95_low": 0.686505,
+        "wilson95_high": 0.859933,
+        "mean_tokens": 5283.667,
+        "median_tokens": 732.5,
+        "truncation_rate": 0.083333,
+        "unclosed_think_rate": 0.083333,
+        "mean_decode_tok_s": 68.017,
+        "mean_avg_k": 3.9115,
+        "mean_accept_rate": 0.375288,
+        "grade_status": {
+          "pass": 6,
+          "patch_unmatched": 3,
+          "test_fail": 4,
+          "truncated": 6,
+          "compile_fail": 5
+        },
+        "path_remapped": 13
+      }
+    },
+    "buildr6_iq4xs_xhigh": {
+      "if": {
+        "n": 60,
+        "passed": 60,
+        "pass_rate": 1.0,
+        "wilson95_low": 0.939826,
+        "wilson95_high": 1.0,
+        "mean_tokens": 858.733,
+        "median_tokens": 357.0,
+        "truncation_rate": 0.0,
+        "unclosed_think_rate": 0.016667,
+        "mean_decode_tok_s": 74.709,
+        "mean_avg_k": 3.6461,
+        "mean_accept_rate": 0.382184,
+        "grade_status": {},
+        "path_remapped": 0
+      },
+      "code": {
+        "n": 24,
+        "passed": 4,
+        "pass_rate": 0.166667,
+        "wilson95_low": 0.066786,
+        "wilson95_high": 0.358535,
+        "mean_tokens": 17660.208,
+        "median_tokens": 17767.5,
+        "truncation_rate": 0.291667,
+        "unclosed_think_rate": 0.291667,
+        "mean_decode_tok_s": 66.775,
+        "mean_avg_k": 3.0883,
+        "mean_accept_rate": 0.298396,
+        "grade_status": {
+          "pass": 4,
+          "test_fail": 4,
+          "truncated": 7,
+          "patch_unmatched": 3,
+          "compile_fail": 6
+        },
+        "path_remapped": 12
+      },
+      "code_python": {
+        "n": 12,
+        "passed": 4,
+        "pass_rate": 0.333333,
+        "wilson95_low": 0.138118,
+        "wilson95_high": 0.609382,
+        "mean_tokens": 15554.333,
+        "median_tokens": 14514.5,
+        "truncation_rate": 0.333333,
+        "unclosed_think_rate": 0.333333,
+        "mean_decode_tok_s": 68.066,
+        "mean_avg_k": 3.1384,
+        "mean_accept_rate": 0.305588,
+        "grade_status": {
+          "pass": 4,
+          "test_fail": 3,
+          "truncated": 4,
+          "patch_unmatched": 1
+        },
+        "path_remapped": 5
+      },
+      "code_cpp": {
+        "n": 12,
+        "passed": 0,
+        "pass_rate": 0.0,
+        "wilson95_low": 0.0,
+        "wilson95_high": 0.242501,
+        "mean_tokens": 19766.083,
+        "median_tokens": 20826.5,
+        "truncation_rate": 0.25,
+        "unclosed_think_rate": 0.25,
+        "mean_decode_tok_s": 65.484,
+        "mean_avg_k": 3.0381,
+        "mean_accept_rate": 0.291204,
+        "grade_status": {
+          "truncated": 3,
+          "patch_unmatched": 2,
+          "compile_fail": 6,
+          "test_fail": 1
+        },
+        "path_remapped": 7
+      },
+      "combined": {
+        "n": 84,
+        "passed": 64,
+        "pass_rate": 0.761905,
+        "wilson95_low": 0.660647,
+        "wilson95_high": 0.840254,
+        "mean_tokens": 5659.155,
+        "median_tokens": 640.5,
+        "truncation_rate": 0.083333,
+        "unclosed_think_rate": 0.095238,
+        "mean_decode_tok_s": 72.442,
+        "mean_avg_k": 3.4867,
+        "mean_accept_rate": 0.358245,
+        "grade_status": {
+          "pass": 4,
+          "test_fail": 4,
+          "truncated": 7,
+          "patch_unmatched": 3,
+          "compile_fail": 6
+        },
+        "path_remapped": 12
+      }
+    }
+  },
+  "if_instruction_level": {
+    "goss_v10_xhigh": {
+      "prompts": 60,
+      "strict_prompt_passed": 60,
+      "loose_prompt_passed": 60,
+      "strict_prompt_rate": 1.0,
+      "loose_prompt_rate": 1.0,
+      "instructions_total": 113,
+      "instructions_passed": 113,
+      "instruction_pass_rate": 1.0
+    },
+    "buildr6_iq4xs_xhigh": {
+      "prompts": 60,
+      "strict_prompt_passed": 60,
+      "loose_prompt_passed": 60,
+      "strict_prompt_rate": 1.0,
+      "loose_prompt_rate": 1.0,
+      "instructions_total": 113,
+      "instructions_passed": 113,
+      "instruction_pass_rate": 1.0
+    }
+  },
+  "paired": {
+    "if": {
+      "n_pairs": 60,
+      "both_pass": 60,
+      "a_only": 0,
+      "b_only": 0,
+      "neither": 0,
+      "mcnemar_exact_p": 1.0,
+      "keys": [
+        "ih01",
+        "ih02",
+        "ih03",
+        "ih04",
+        "ih05",
+        "ih06",
+        "ih07",
+        "ih08",
+        "ih09",
+        "ih10",
+        "ih11",
+        "ih12",
+        "ih13",
+        "ih14",
+        "ih15",
+        "ih16",
+        "ih17",
+        "ih18",
+        "ih19",
+        "ih20",
+        "ih21",
+        "ih22",
+        "ih23",
+        "ih24",
+        "ih25",
+        "ih26",
+        "ih27",
+        "ih28",
+        "ih29",
+        "ih30",
+        "ih31",
+        "ih32",
+        "ih33",
+        "ih34",
+        "ih35",
+        "ih36",
+        "ih37",
+        "ih38",
+        "ih39",
+        "ih40",
+        "ih41",
+        "ih42",
+        "ih43",
+        "ih44",
+        "ih45",
+        "ih46",
+        "ih47",
+        "ih48",
+        "ih49",
+        "ih50",
+        "ih51",
+        "ih52",
+        "ih53",
+        "ih54",
+        "ih55",
+        "ih56",
+        "ih57",
+        "ih58",
+        "ih59",
+        "ih60"
+      ]
+    },
+    "code": {
+      "n_pairs": 24,
+      "both_pass": 4,
+      "a_only": 2,
+      "b_only": 0,
+      "neither": 18,
+      "mcnemar_exact_p": 0.5,
+      "keys": [
+        "c01_ring_buffer",
+        "c02_frame_codec",
+        "c03_interval_merge",
+        "c04_token_bucket",
+        "c05_csv_quote",
+        "c06_lru_ttl",
+        "c07_toposort",
+        "c08_semver",
+        "c09_sliding_median",
+        "c10_query_string",
+        "c11_backoff",
+        "c12_json_validate",
+        "c13_spsc_ring",
+        "c14_bitflags",
+        "c15_varint",
+        "c16_state_machine",
+        "c17_merge_intervals",
+        "c18_sliding_max",
+        "c19_bounded_queue",
+        "c20_raii_handle",
+        "c21_fixed_point",
+        "c22_lru_cache",
+        "c23_stable_priority_queue",
+        "c24_dijkstra"
+      ]
+    },
+    "code_python": {
+      "n_pairs": 12,
+      "both_pass": 4,
+      "a_only": 2,
+      "b_only": 0,
+      "neither": 6,
+      "mcnemar_exact_p": 0.5,
+      "keys": [
+        "c01_ring_buffer",
+        "c02_frame_codec",
+        "c03_interval_merge",
+        "c04_token_bucket",
+        "c05_csv_quote",
+        "c06_lru_ttl",
+        "c07_toposort",
+        "c08_semver",
+        "c09_sliding_median",
+        "c10_query_string",
+        "c11_backoff",
+        "c12_json_validate"
+      ]
+    },
+    "code_cpp": {
+      "n_pairs": 12,
+      "both_pass": 0,
+      "a_only": 0,
+      "b_only": 0,
+      "neither": 12,
+      "mcnemar_exact_p": 1.0,
+      "keys": [
+        "c13_spsc_ring",
+        "c14_bitflags",
+        "c15_varint",
+        "c16_state_machine",
+        "c17_merge_intervals",
+        "c18_sliding_max",
+        "c19_bounded_queue",
+        "c20_raii_handle",
+        "c21_fixed_point",
+        "c22_lru_cache",
+        "c23_stable_priority_queue",
+        "c24_dijkstra"
+      ]
+    },
+    "combined": {
+      "n_pairs": 84,
+      "both_pass": 64,
+      "a_only": 2,
+      "b_only": 0,
+      "neither": 18,
+      "mcnemar_exact_p": 0.5,
+      "keys": [
+        "ih01",
+        "ih02",
+        "ih03",
+        "ih04",
+        "ih05",
+        "ih06",
+        "ih07",
+        "ih08",
+        "ih09",
+        "ih10",
+        "ih11",
+        "ih12",
+        "ih13",
+        "ih14",
+        "ih15",
+        "ih16",
+        "ih17",
+        "ih18",
+        "ih19",
+        "ih20",
+        "ih21",
+        "ih22",
+        "ih23",
+        "ih24",
+        "ih25",
+        "ih26",
+        "ih27",
+        "ih28",
+        "ih29",
+        "ih30",
+        "ih31",
+        "ih32",
+        "ih33",
+        "ih34",
+        "ih35",
+        "ih36",
+        "ih37",
+        "ih38",
+        "ih39",
+        "ih40",
+        "ih41",
+        "ih42",
+        "ih43",
+        "ih44",
+        "ih45",
+        "ih46",
+        "ih47",
+        "ih48",
+        "ih49",
+        "ih50",
+        "ih51",
+        "ih52",
+        "ih53",
+        "ih54",
+        "ih55",
+        "ih56",
+        "ih57",
+        "ih58",
+        "ih59",
+        "ih60",
+        "c01_ring_buffer",
+        "c02_frame_codec",
+        "c03_interval_merge",
+        "c04_token_bucket",
+        "c05_csv_quote",
+        "c06_lru_ttl",
+        "c07_toposort",
+        "c08_semver",
+        "c09_sliding_median",
+        "c10_query_string",
+        "c11_backoff",
+        "c12_json_validate",
+        "c13_spsc_ring",
+        "c14_bitflags",
+        "c15_varint",
+        "c16_state_machine",
+        "c17_merge_intervals",
+        "c18_sliding_max",
+        "c19_bounded_queue",
+        "c20_raii_handle",
+        "c21_fixed_point",
+        "c22_lru_cache",
+        "c23_stable_priority_queue",
+        "c24_dijkstra"
+      ]
+    }
+  },
+  "code_grade_status": {
+    "goss_v10_xhigh": {
+      "pass": 6,
+      "test_fail": 4,
+      "compile_fail": 5,
+      "patch_unmatched": 3,
+      "truncated": 6
+    },
+    "buildr6_iq4xs_xhigh": {
+      "pass": 4,
+      "test_fail": 4,
+      "compile_fail": 6,
+      "patch_unmatched": 3,
+      "truncated": 7
+    }
+  },
+  "code_taxonomy": {
+    "goss_v10_xhigh": [
+      {
+        "key": "c01_ring_buffer",
+        "passed": true,
+        "grade_status": "pass",
+        "tokens": 4713,
+        "path_remapped": false,
+        "files": [
+          "solution.py"
+        ]
+      },
+      {
+        "key": "c02_frame_codec",
+        "passed": false,
+        "grade_status": "patch_unmatched",
+        "tokens": 15549,
+        "path_remapped": false,
+        "files": [
+          "frame_codec.py"
+        ]
+      },
+      {
+        "key": "c03_interval_merge",
+        "passed": true,
+        "grade_status": "pass",
+        "tokens": 6512,
+        "path_remapped": true,
+        "files": [
+          "merge_intervals.py"
+        ]
+      },
+      {
+        "key": "c04_token_bucket",
+        "passed": false,
+        "grade_status": "test_fail",
+        "tokens": 4307,
+        "path_remapped": true,
+        "files": [
+          "token_bucket.py"
+        ]
+      },
+      {
+        "key": "c05_csv_quote",
+        "passed": true,
+        "grade_status": "pass",
+        "tokens": 8731,
+        "path_remapped": true,
+        "files": [
+          "csv_parser.py"
+        ]
+      },
+      {
+        "key": "c06_lru_ttl",
+        "passed": false,
+        "grade_status": "truncated",
+        "tokens": 24576,
+        "path_remapped": false,
+        "files": [
+          "lru_cache.py",
+          "metadata_cache.py"
+        ]
+      },
+      {
+        "key": "c07_toposort",
+        "passed": true,
+        "grade_status": "pass",
+        "tokens": 7137,
+        "path_remapped": true,
+        "files": [
+          "toposort.py"
+        ]
+      },
+      {
+        "key": "c08_semver",
+        "passed": true,
+        "grade_status": "pass",
+        "tokens": 16140,
+        "path_remapped": true,
+        "files": [
+          "semver.py"
+        ]
+      },
+      {
+        "key": "c09_sliding_median",
+        "passed": false,
+        "grade_status": "test_fail",
+        "tokens": 15730,
+        "path_remapped": true,
+        "files": [
+          "sensor_smoother.py"
+        ]
+      },
+      {
+        "key": "c10_query_string",
+        "passed": true,
+        "grade_status": "pass",
+        "tokens": 24576,
+        "path_remapped": false,
+        "files": [
+          "percent.py",
+          "query.py"
+        ]
+      },
+      {
+        "key": "c11_backoff",
+        "passed": false,
+        "grade_status": "test_fail",
+        "tokens": 12826,
+        "path_remapped": true,
+        "files": [
+          "backoff.py"
+        ]
+      },
+      {
+        "key": "c12_json_validate",
+        "passed": false,
+        "grade_status": "truncated",
+        "tokens": 24576,
+        "path_remapped": false,
+        "files": []
+      },
+      {
+        "key": "c13_spsc_ring",
+        "passed": false,
+        "grade_status": "truncated",
+        "tokens": 24576,
+        "path_remapped": false,
+        "files": []
+      },
+      {
+        "key": "c14_bitflags",
+        "passed": false,
+        "grade_status": "patch_unmatched",
+        "tokens": 16773,
+        "path_remapped": false,
+        "files": [
+          "status_word.py"
+        ]
+      },
+      {
+        "key": "c15_varint",
+        "passed": false,
+        "grade_status": "truncated",
+        "tokens": 24576,
+        "path_remapped": false,
+        "files": [
+          "holdout.cpp\n..."
+        ]
+      },
+      {
+        "key": "c16_state_machine",
+        "passed": false,
+        "grade_status": "compile_fail",
+        "tokens": 5978,
+        "path_remapped": false,
+        "files": [
+          "solution.cpp"
+        ]
+      },
+      {
+        "key": "c17_merge_intervals",
+        "passed": false,
+        "grade_status": "compile_fail",
+        "tokens": 14500,
+        "path_remapped": true,
+        "files": [
+          "interval_sweep.cpp"
+        ]
+      },
+      {
+        "key": "c18_sliding_max",
+        "passed": false,
+        "grade_status": "compile_fail",
+        "tokens": 17336,
+        "path_remapped": true,
+        "files": [
+          "sliding_max.cpp"
+        ]
+      },
+      {
+        "key": "c19_bounded_queue",
+        "passed": false,
+        "grade_status": "compile_fail",
+        "tokens": 24496,
+        "path_remapped": true,
+        "files": [
+          "BoundedQueue.hpp"
+        ]
+      },
+      {
+        "key": "c20_raii_handle",
+        "passed": false,
+        "grade_status": "truncated",
+        "tokens": 24576,
+        "path_remapped": true,
+        "files": [
+          "handle.hpp",
+          "handle.hpp\n...\n### FILE: handle.cpp\n#include \"handle.hpp\""
+        ]
+      },
+      {
+        "key": "c21_fixed_point",
+        "passed": false,
+        "grade_status": "patch_unmatched",
+        "tokens": 17644,
+        "path_remapped": false,
+        "files": [
+          "billing_helper.py"
+        ]
+      },
+      {
+        "key": "c22_lru_cache",
+        "passed": false,
+        "grade_status": "compile_fail",
+        "tokens": 16954,
+        "path_remapped": true,
+        "files": [
+          "holdout/lru_cache.hpp"
+        ]
+      },
+      {
+        "key": "c23_stable_priority_queue",
+        "passed": false,
+        "grade_status": "truncated",
+        "tokens": 24576,
+        "path_remapped": true,
+        "files": [
+          "<relative path>",
+          "include/holdout/StablePriorityQueue.hpp"
+        ]
+      },
+      {
+        "key": "c24_dijkstra",
+        "passed": false,
+        "grade_status": "test_fail",
+        "tokens": 23485,
+        "path_remapped": false,
+        "files": [
+          "solution.cpp"
+        ]
+      }
+    ],
+    "buildr6_iq4xs_xhigh": [
+      {
+        "key": "c01_ring_buffer",
+        "passed": true,
+        "grade_status": "pass",
+        "tokens": 3874,
+        "path_remapped": false,
+        "files": [
+          "solution.py"
+        ]
+      },
+      {
+        "key": "c02_frame_codec",
+        "passed": false,
+        "grade_status": "test_fail",
+        "tokens": 16229,
+        "path_remapped": false,
+        "files": [
+          "checksum.py",
+          "frame_codec.py"
+        ]
+      },
+      {
+        "key": "c03_interval_merge",
+        "passed": true,
+        "grade_status": "pass",
+        "tokens": 8847,
+        "path_remapped": true,
+        "files": [
+          "merge_intervals.py"
+        ]
+      },
+      {
+        "key": "c04_token_bucket",
+        "passed": false,
+        "grade_status": "test_fail",
+        "tokens": 16523,
+        "path_remapped": true,
+        "files": [
+          "token_bucket.py"
+        ]
+      },
+      {
+        "key": "c05_csv_quote",
+        "passed": true,
+        "grade_status": "pass",
+        "tokens": 10105,
+        "path_remapped": true,
+        "files": [
+          "csv_parser.py"
+        ]
+      },
+      {
+        "key": "c06_lru_ttl",
+        "passed": false,
+        "grade_status": "truncated",
+        "tokens": 24576,
+        "path_remapped": false,
+        "files": [
+          "cache.py",
+          "lru_cache.py"
+        ]
+      },
+      {
+        "key": "c07_toposort",
+        "passed": true,
+        "grade_status": "pass",
+        "tokens": 7662,
+        "path_remapped": true,
+        "files": [
+          "toposort.py"
+        ]
+      },
+      {
+        "key": "c08_semver",
+        "passed": false,
+        "grade_status": "patch_unmatched",
+        "tokens": 12308,
+        "path_remapped": false,
+        "files": [
+          "semver.ts"
+        ]
+      },
+      {
+        "key": "c09_sliding_median",
+        "passed": false,
+        "grade_status": "truncated",
+        "tokens": 24576,
+        "path_remapped": false,
+        "files": [
+          "sliding_window_median.py",
+          "solution.py"
+        ]
+      },
+      {
+        "key": "c10_query_string",
+        "passed": false,
+        "grade_status": "truncated",
+        "tokens": 24576,
+        "path_remapped": false,
+        "files": [
+          "percent.py"
+        ]
+      },
+      {
+        "key": "c11_backoff",
+        "passed": false,
+        "grade_status": "test_fail",
+        "tokens": 12800,
+        "path_remapped": true,
+        "files": [
+          "backoff.py"
+        ]
+      },
+      {
+        "key": "c12_json_validate",
+        "passed": false,
+        "grade_status": "truncated",
+        "tokens": 24576,
+        "path_remapped": false,
+        "files": [
+          "validation.py"
+        ]
+      },
+      {
+        "key": "c13_spsc_ring",
+        "passed": false,
+        "grade_status": "truncated",
+        "tokens": 24576,
+        "path_remapped": false,
+        "files": [
+          "solution.cpp",
+          "solution.hpp"
+        ]
+      },
+      {
+        "key": "c14_bitflags",
+        "passed": false,
+        "grade_status": "patch_unmatched",
+        "tokens": 12780,
+        "path_remapped": false,
+        "files": [
+          "status_word.py"
+        ]
+      },
+      {
+        "key": "c15_varint",
+        "passed": false,
+        "grade_status": "truncated",
+        "tokens": 24576,
+        "path_remapped": false,
+        "files": [
+          "src/holdout.cpp\n...\n### FILE: src/varint.cpp\n..."
+        ]
+      },
+      {
+        "key": "c16_state_machine",
+        "passed": false,
+        "grade_status": "compile_fail",
+        "tokens": 10592,
+        "path_remapped": false,
+        "files": [
+          "solution.cpp"
+        ]
+      },
+      {
+        "key": "c17_merge_intervals",
+        "passed": false,
+        "grade_status": "compile_fail",
+        "tokens": 23531,
+        "path_remapped": true,
+        "files": [
+          "merge_intervals.cpp"
+        ]
+      },
+      {
+        "key": "c18_sliding_max",
+        "passed": false,
+        "grade_status": "compile_fail",
+        "tokens": 19595,
+        "path_remapped": true,
+        "files": [
+          "sliding_max.cpp"
+        ]
+      },
+      {
+        "key": "c19_bounded_queue",
+        "passed": false,
+        "grade_status": "compile_fail",
+        "tokens": 22058,
+        "path_remapped": true,
+        "files": [
+          "bounded_queue.hpp"
+        ]
+      },
+      {
+        "key": "c20_raii_handle",
+        "passed": false,
+        "grade_status": "truncated",
+        "tokens": 24576,
+        "path_remapped": true,
+        "files": [
+          "handle.hpp"
+        ]
+      },
+      {
+        "key": "c21_fixed_point",
+        "passed": false,
+        "grade_status": "patch_unmatched",
+        "tokens": 17036,
+        "path_remapped": false,
+        "files": [
+          "solution.py"
+        ]
+      },
+      {
+        "key": "c22_lru_cache",
+        "passed": false,
+        "grade_status": "compile_fail",
+        "tokens": 17006,
+        "path_remapped": true,
+        "files": [
+          "lru_cache.hpp"
+        ]
+      },
+      {
+        "key": "c23_stable_priority_queue",
+        "passed": false,
+        "grade_status": "compile_fail",
+        "tokens": 22368,
+        "path_remapped": true,
+        "files": [
+          "include/holdout/stable_priority_queue.hpp"
+        ]
+      },
+      {
+        "key": "c24_dijkstra",
+        "passed": false,
+        "grade_status": "test_fail",
+        "tokens": 18499,
+        "path_remapped": true,
+        "files": [
+          "dijkstra.cpp"
+        ]
+      }
+    ]
+  },
+  "discordant": [
+    {
+      "key": "c08_semver",
+      "kind": "code",
+      "a_passed": true,
+      "b_passed": false,
+      "a_grade_status": "pass",
+      "b_grade_status": "patch_unmatched",
+      "a_tokens": 16140,
+      "b_tokens": 12308
+    },
+    {
+      "key": "c10_query_string",
+      "kind": "code",
+      "a_passed": true,
+      "b_passed": false,
+      "a_grade_status": "pass",
+      "b_grade_status": "truncated",
+      "a_tokens": 24576,
+      "b_tokens": 24576
+    }
+  ],
+  "both_failed": [
+    "c02_frame_codec",
+    "c04_token_bucket",
+    "c06_lru_ttl",
+    "c09_sliding_median",
+    "c11_backoff",
+    "c12_json_validate",
+    "c13_spsc_ring",
+    "c14_bitflags",
+    "c15_varint",
+    "c16_state_machine",
+    "c17_merge_intervals",
+    "c18_sliding_max",
+    "c19_bounded_queue",
+    "c20_raii_handle",
+    "c21_fixed_point",
+    "c22_lru_cache",
+    "c23_stable_priority_queue",
+    "c24_dijkstra"
+  ],
+  "validation": {
+    "nulls_or_nonfinite": 0,
+    "verdict": "PASS"
+  }
+}

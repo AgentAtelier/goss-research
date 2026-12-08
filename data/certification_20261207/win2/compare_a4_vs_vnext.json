@@ -1,0 +1,13 @@
+{
+  "arm_a": "a4-dflash",
+  "arm_b": "vnext",
+  "n": 500,
+  "acc_a_pct": 69.4,
+  "acc_b_pct": 69.8,
+  "delta_b_minus_a_pp": 0.4,
+  "n11": 334,
+  "n10": 13,
+  "n01": 15,
+  "n00": 138,
+  "mcnemar_exact_p": 0.8505540192127228
+}

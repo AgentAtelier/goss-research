@@ -1,0 +1,428 @@
+{
+  "preflight": {
+    "dpm_level": "manual",
+    "power_cap_w": 215.0,
+    "mclk_mhz": 1074.0,
+    "sclk_mhz": 0.0,
+    "gtt0_bytes": 19943424,
+    "gtt0_mib": 19.0195,
+    "vram0_mib": 16.39,
+    "rocr_visible_devices": "1"
+  },
+  "unit_tests": {
+    "wall_s": 10.8252,
+    "telemetry": {
+      "n_samples": 418,
+      "power_avg_w": 91.94,
+      "power_max_w": 108.0,
+      "sclk_avg_mhz": 1624.9,
+      "mclk_min_mhz": 1074.0,
+      "mclk_max_mhz": 1074.0,
+      "max_gtt_delta_mib": 0.0273,
+      "post_gtt_delta_mib": 0.0,
+      "max_vram_mib": 799.04,
+      "junc_max_c": 59.0
+    },
+    "stdout": "=== Test 1: RMSNorm + H_1024 + A8_split + w4_g256 ===\n  exact_grid M=256 N=64 K=5120 (1p_8x4) RelErr(vs_qref)=1.073e-07  RelErr(vs_FP32_unrot)=1.617e-07  PASS\n  exact_grid M=300 N=17 K=5120 (tail 8x4) RelErr(vs_qref)=6.196e-08  RelErr(vs_FP32_unrot)=1.740e-07  PASS\n  exact_grid M=96  N=17 K=5120 (32x16) RelErr(vs_qref)=6.792e-08  RelErr(vs_FP32_unrot)=1.727e-07  PASS\n  exact_grid M=5120 N=8 K=5120 (32x16) RelErr(vs_qref)=7.775e-08  RelErr(vs_FP32_unrot)=1.671e-07  PASS\n  exact_grid M=256 N=1  K=5120 (smallm) RelErr(vs_qref)=0.000e+00  RelErr(vs_FP32_unrot)=1.339e-07  PASS\n  exact_grid M=96  N=1  K=5120 (smallm) RelErr(vs_qref)=1.394e-07  RelErr(vs_FP32_unrot)=2.156e-07  PASS\n  exact_grid M=1024 N=1 K=5120 (splitk2) RelErr(vs_qref)=1.312e-07  RelErr(vs_FP32_unrot)=1.909e-07  PASS\n  exact_grid M=5120 N=1 K=6144 (splitk2) RelErr(vs_qref)=1.179e-07  RelErr(vs_FP32_unrot)=1.671e-07  PASS\n  gauss_rand M=5120 N=1 K=6144 (splitk2) RelErr(vs_qref)=1.512e-07  RelErr(vs_FP32_unrot)=9.073e-03  PASS\n  gauss_rand M=300 N=69 K=5120 (tail 8x4) RelErr(vs_qref)=5.267e-05  RelErr(vs_FP32_unrot)=9.382e-03  PASS\n=== Test 2: PostGate (K=6144), SwiGLU (K=17408), W8_ROW mmvq_n1 ===\n  PostGate_GDN_H1024 (K=6144)        RelErr(vs_qref)=1.104e-04  RelErr(vs_FP32)=9.594e-03  PASS\n  PostGate_GQA_H1024 (K=6144)        RelErr(vs_qref)=9.512e-05  RelErr(vs_FP32)=9.433e-03  PASS\n  SwiGLU_H1024 (K=17408)             RelErr(vs_qref)=6.722e-08  RelErr(vs_FP32)=1.052e-02  PASS\n  RMSNorm_A8 + W8_ROW mmvq_n1        RelErr(vs_qref)=0.000e+00  PASS\n=== Test 3: GDN Chunked Prefill (n=16,37,64,512) vs Sequential Decode & CPU FP32 ===\n  n=16  Prefill vs CPU   : MaxAbs(out)=1.863e-09  MaxAbs(S)=5.960e-08\n  n=16  Prefill vs Decode: MaxAbs(out)=1.397e-09  MaxAbs(S)=6.333e-08  MaxAbs(conv)=0.000e+00  PASS\n  n=37  Prefill vs Decode: MaxAbs(out)=3.725e-09  MaxAbs(S)=1.118e-08  MaxAbs(conv)=0.000e+00  PASS\n  n=64  Prefill vs Decode: MaxAbs(out)=3.725e-09  MaxAbs(S)=9.686e-08  MaxAbs(conv)=0.000e+00  PASS\n  n=512 Prefill vs Decode: MaxAbs(out)=4.540e-09  MaxAbs(S)=1.341e-07  MaxAbs(conv)=0.000e+00  PASS\n=== Test 4: GQA QK-Norm + Partial NeoX RoPE + Q8Q4/F16 KV + Split-K ===\n  F16  prefill (n=300): RelErr(vs_FP32)=3.020e-04  PASS\n  F16  splitK  (p=300): RelErr(vs_FP32)=2.376e-04  PASS\n  F16  flash   (n=64, pos=0): RelErr(vs_FP32)=2.898e-04  PASS\n  F16  flash   (n=64, pos=256): RelErr(vs_FP32)=3.355e-04  PASS\n  Q8Q4 prefill (n=300): RelErr(vs_qref)=2.812e-04  RelErr(vs_FP32)=9.667e-02  PASS\n  Q8Q4 splitK  (p=300): RelErr(vs_qref)=1.789e-05  RelErr(vs_FP32)=1.059e-01  PASS\n  Q8Q4 flash   (n=64, pos=0): RelErr(vs_qref)=2.676e-04  PASS\n  Q8Q4 flash   (n=64, pos=256): RelErr(vs_qref)=3.153e-04  PASS\n=== Test 5: Synthetic 4-Layer .goss End-to-End GossLoader + GossEngine ===\n  Synthetic 4L (F16  W8_ROW       ) prefill(n=8) vs 8x1 decode: RelErr(logits)=2.388e-02  finite=1  PASS\n  Synthetic 4L (Q8Q4 W8_ROW       ) prefill(n=8) vs 8x1 decode: RelErr(logits)=2.880e-02  finite=1  PASS\n  Synthetic 4L (Q8Q4 W4_G256 unrot) prefill(n=8) vs 8x1 decode: RelErr(logits)=2.702e-02  finite=1  PASS\n  Synthetic 4L (Q8Q4 W4_G256 H1024) prefill(n=8) vs 8x1 decode: RelErr(logits)=2.886e-02  finite=1  PASS\n=== Test 6: HIP-Graphed n=1 Decode vs --no-hip-graph Bit-Exact Parity ===\n  Q8Q4 W8_ROW        seq1        (32+32): tok_match=1 MaxAbs=0.000e+00 nodes=48 PASS\n  Q8Q4 W8_ROW        after_reset (16+16): tok_match=1 MaxAbs=0.000e+00 nodes=48 PASS\n  F16  W8_ROW        seq1        (32+32): tok_match=1 MaxAbs=0.000e+00 nodes=48 PASS\n  F16  W8_ROW        after_reset (16+16): tok_match=1 MaxAbs=0.000e+00 nodes=48 PASS\n  Q8Q4 W4_G256 unrot seq1        (32+32): tok_match=1 MaxAbs=0.000e+00 nodes=48 PASS\n  Q8Q4 W4_G256 unrot after_reset (16+16): tok_match=1 MaxAbs=0.000e+00 nodes=48 PASS\n  Q8Q4 W4_G256 H1024 seq1        (32+32): tok_match=1 MaxAbs=0.000e+00 nodes=48 PASS\n  Q8Q4 W4_G256 H1024 after_reset (16+16): tok_match=1 MaxAbs=0.000e+00 nodes=48 PASS\n=== Test 7: Fused Kernels & W4_G256 lm_head Parity ===\n  add_rmsnorm_h1024 (N=1 )        MaxAbs(X)=0.000e+00  MaxAbs(Da)=0.000e+00  A8_exact=1  PASS\n  add_rmsnorm_h1024 (N=16)        MaxAbs(X)=0.000e+00  MaxAbs(Da)=0.000e+00  A8_exact=1  PASS\n  add_output_norm_a8 (K=5120)     MaxAbs(X)=0.000e+00  MaxAbs(Da)=0.000e+00  A8_exact=1  PASS\n  add_output_norm_a8_split (5120) MaxAbs(X)=0.000e+00  MaxAbs(Da)=0.000e+00  A8_exact=1  PASS\n  mmvq_dual (M=17408, K=5120)     RelErr=(0.00e+00,0.00e+00) MaxAbs=(0.00e+00,0.00e+00) PASS\n  mmvq_dual (M=300  , K=5120)     RelErr=(9.18e-08,8.71e-08) MaxAbs=(5.72e-06,3.81e-06) PASS\n  mmvq_qkv (12288/1024/1024)  RelErr=(0.00e+00,9.71e-08,9.19e-08) MaxAbsQ=0.00e+00 PASS\n  mmvq_qkv (300/100/77)  RelErr=(1.01e-07,7.22e-08,9.05e-08) MaxAbsQ=7.63e-06 PASS\n  lm_head W4_G256 unrot   (M=4104)  RelErr(vs_qref)=8.374e-08  PASS\n  lm_head W4_G256 H_1024  (M=4104)  RelErr(vs_qref)=8.203e-08  PASS\n=== Test 8: Small-N (N=2,4,7,8) Linear Verify & Multi-Token lm_head ===\n  smalln W4 (M=5120 N=2 K=5120) RelErr(qref)=5.180e-08 RelErr(vs_n1)=0.000e+00 PASS\n  smalln W4 (M=5120 N=8 K=5120) RelErr(qref)=6.104e-08 RelErr(vs_n1)=0.000e+00 PASS\n  smalln W4 (M=5120 N=2 K=6144) RelErr(qref)=6.410e-08 RelErr(vs_n1)=0.000e+00 PASS\n  smalln W4 (M=5120 N=8 K=6144) RelErr(qref)=1.141e-07 RelErr(vs_n1)=0.000e+00 PASS\n  smalln W4 (M=300  N=2 K=5120) RelErr(qref)=5.244e-08 RelErr(vs_n1)=0.000e+00 PASS\n  smalln W4 (M=300  N=8 K=5120) RelErr(qref)=7.707e-08 RelErr(vs_n1)=0.000e+00 PASS\n  smalln W4 (M=96   N=2 K=5120) RelErr(qref)=5.763e-08 RelErr(vs_n1)=0.000e+00 PASS\n  smalln W4 (M=96   N=8 K=5120) RelErr(qref)=6.138e-08 RelErr(vs_n1)=0.000e+00 PASS\n  smalln_dual (M=17408 N=4)     MaxAbs=(0.00e+00,0.00e+00) PASS\n  smalln_dual (M=17408 N=8)     MaxAbs=(0.00e+00,0.00e+00) PASS\n  smalln_qkv (N=4)           MaxAbs=(0.00e+00,0.00e+00,0.00e+00) PASS\n  smalln_qkv (N=8)           MaxAbs=(0.00e+00,0.00e+00,0.00e+00) PASS\n  lm_head_n (M=4104 N=2)     W8=(8.12e-08,n1=0.00e+00) W4_H1024=(1.16e-07,n1=0.00e+00) PASS\n  lm_head_n (M=4104 N=4)     W8=(0.00e+00,n1=0.00e+00) W4_H1024=(6.71e-08,n1=0.00e+00) PASS\n  lm_head_n (M=4104 N=7)     W8=(5.34e-08,n1=0.00e+00) W4_H1024=(6.89e-08,n1=0.00e+00) PASS\n  lm_head_n (M=4104 N=8)     W8=(5.80e-08,n1=0.00e+00) W4_H1024=(6.15e-08,n1=0.00e+00) PASS\n=== Test 9: Strict Rollback Torture (k=1,3,7,8) & Feature Tap Parity ===\n  Q8Q4 W8_ROW        k=0: pos=16/16 conv=0.0e+00 S=0.0e+00 tail_MaxAbs=0.0e+00 tok=8/8 PASS\n  Q8Q4 W8_ROW        v8_c7 vs v7_c7: ver_p7=0.0e+00 a_p7=1 conv=0.0e+00 S=0.0e+00 tail_MaxAbs=0.0e+00 PASS\n  Q8Q4 W8_ROW        k=1: pos=17/17 ver_RelErr=1.58e-02 ver_tok=1/1 conv=9.5e-07 S=9.54e-07 tail_RelErr=2.42e-02 tok=8/8 PASS\n  Q8Q4 W8_ROW        k=3: pos=19/19 ver_RelErr=1.47e-02 ver_tok=2/3 conv=1.9e-06 S=9.54e-07 tail_RelErr=1.59e-02 tok=8/8 PASS\n  Q8Q4 W8_ROW        k=7: pos=23/23 ver_RelErr=1.43e-02 ver_tok=6/7 conv=1.9e-06 S=9.54e-07 tail_RelErr=1.55e-02 tok=8/8 PASS\n  Q8Q4 W8_ROW        k=8: pos=24/24 ver_RelErr=1.45e-02 ver_tok=6/8 conv=9.5e-07 S=1.19e-06 tail_RelErr=1.56e-02 tok=8/8 PASS\n  Feature Tap parity (layers={0,1,3}): embd_MaxAbs=0.0e+00 t0_MaxAbs=9.54e-06 PASS\n  Q8Q4 W4_G256 H1024 k=0: pos=16/16 conv=0.0e+00 S=0.0e+00 tail_MaxAbs=0.0e+00 tok=8/8 PASS\n  Q8Q4 W4_G256 H1024 v8_c7 vs v7_c7: ver_p7=0.0e+00 a_p7=1 conv=0.0e+00 S=0.0e+00 tail_MaxAbs=0.0e+00 PASS\n  Q8Q4 W4_G256 H1024 k=1: pos=17/17 ver_RelErr=1.24e-02 ver_tok=1/1 conv=9.5e-07 S=9.54e-07 tail_RelErr=2.43e-02 tok=8/8 PASS\n  Q8Q4 W4_G256 H1024 k=3: pos=19/19 ver_RelErr=1.33e-02 ver_tok=3/3 conv=1.9e-06 S=9.54e-07 tail_RelErr=1.65e-02 tok=8/8 PASS\n  Q8Q4 W4_G256 H1024 k=7: pos=23/23 ver_RelErr=1.39e-02 ver_tok=7/7 conv=1.9e-06 S=9.54e-07 tail_RelErr=1.55e-02 tok=8/8 PASS\n  Q8Q4 W4_G256 H1024 k=8: pos=24/24 ver_RelErr=1.40e-02 ver_tok=8/8 conv=9.5e-07 S=1.19e-06 tail_RelErr=1.67e-02 tok=8/8 PASS\n\n=== UNIT TEST SUMMARY: ALL PASSED ===\n"
+  },
+  "baseline_prefill_decode": {
+    "name": "baseline_prefill_decode",
+    "wall_s": 36.178,
+    "telemetry": {
+      "n_samples": 1394,
+      "power_avg_w": 181.31,
+      "power_max_w": 215.0,
+      "sclk_avg_mhz": 2216.0,
+      "mclk_min_mhz": 1074.0,
+      "mclk_max_mhz": 1074.0,
+      "max_gtt_delta_mib": 0.0156,
+      "post_gtt_delta_mib": 0.0,
+      "max_vram_mib": 13188.88,
+      "junc_max_c": 77.0
+    },
+    "parsed": {
+      "vram_mib": {
+        "weights": 12464.42,
+        "gdn_state": 149.62,
+        "kv_cache": 208.0,
+        "scratch": 146.12,
+        "total_alloc": 12968.17,
+        "hip_free": 3220.0,
+        "hip_total": 16368.0
+      },
+      "prefill_bench": {
+        "tokens": 2048,
+        "ub": 512,
+        "time_ms": 2503.32,
+        "tps": 818.11,
+        "ms_per_ub512": 625.83,
+        "last_tok": 65833
+      },
+      "decode_bench": {
+        "tokens": 64,
+        "pos": 2114,
+        "time_ms": 2129.84,
+        "tps": 30.05,
+        "ms_per_tok": 33.28,
+        "last_tok": 65964,
+        "graph_nodes": 723
+      }
+    }
+  },
+  "verify_benches": {
+    "verify_n8_k4": {
+      "name": "verify_n8_k4",
+      "wall_s": 32.7147,
+      "telemetry": {
+        "n_samples": 1260,
+        "power_avg_w": 206.44,
+        "power_max_w": 215.0,
+        "sclk_avg_mhz": 2151.2,
+        "mclk_min_mhz": 1074.0,
+        "mclk_max_mhz": 1074.0,
+        "max_gtt_delta_mib": 0.0156,
+        "post_gtt_delta_mib": 0.0,
+        "max_vram_mib": 13188.88,
+        "junc_max_c": 75.0
+      },
+      "parsed": {
+        "vram_mib": {
+          "weights": 12464.42,
+          "gdn_state": 149.62,
+          "kv_cache": 208.0,
+          "scratch": 146.12,
+          "total_alloc": 12968.17,
+          "hip_free": 3220.0,
+          "hip_total": 16368.0
+        },
+        "prefill_bench": {
+          "tokens": 2048,
+          "ub": 512,
+          "time_ms": 2494.63,
+          "tps": 820.96,
+          "ms_per_ub512": 623.66,
+          "last_tok": 65833
+        },
+        "verify_bench": {
+          "n": 8,
+          "k_accept": 4,
+          "iters": 16,
+          "pos": 2120,
+          "verify_ms": 43.04,
+          "commit_ms": 0.5,
+          "total_ms": 43.53,
+          "eff_tps_full": 183.77,
+          "eff_tps_acc": 91.88,
+          "last_tok": 220
+        }
+      }
+    },
+    "verify_n4_k2": {
+      "name": "verify_n4_k2",
+      "wall_s": 31.0605,
+      "telemetry": {
+        "n_samples": 1198,
+        "power_avg_w": 198.61,
+        "power_max_w": 215.0,
+        "sclk_avg_mhz": 2149.0,
+        "mclk_min_mhz": 1074.0,
+        "mclk_max_mhz": 1074.0,
+        "max_gtt_delta_mib": 0.0156,
+        "post_gtt_delta_mib": 0.0,
+        "max_vram_mib": 13188.88,
+        "junc_max_c": 73.0
+      },
+      "parsed": {
+        "vram_mib": {
+          "weights": 12464.42,
+          "gdn_state": 149.62,
+          "kv_cache": 208.0,
+          "scratch": 146.12,
+          "total_alloc": 12968.17,
+          "hip_free": 3220.0,
+          "hip_total": 16368.0
+        },
+        "prefill_bench": {
+          "tokens": 2048,
+          "ub": 512,
+          "time_ms": 2487.3,
+          "tps": 823.38,
+          "ms_per_ub512": 621.83,
+          "last_tok": 65833
+        },
+        "verify_bench": {
+          "n": 4,
+          "k_accept": 2,
+          "iters": 16,
+          "pos": 2084,
+          "verify_ms": 37.64,
+          "commit_ms": 0.46,
+          "total_ms": 38.1,
+          "eff_tps_full": 104.99,
+          "eff_tps_acc": 52.49,
+          "last_tok": 198
+        }
+      }
+    },
+    "verify_n2_k1": {
+      "name": "verify_n2_k1",
+      "wall_s": 32.4117,
+      "telemetry": {
+        "n_samples": 1250,
+        "power_avg_w": 200.55,
+        "power_max_w": 215.0,
+        "sclk_avg_mhz": 2154.3,
+        "mclk_min_mhz": 1074.0,
+        "mclk_max_mhz": 1074.0,
+        "max_gtt_delta_mib": 0.0156,
+        "post_gtt_delta_mib": 0.0,
+        "max_vram_mib": 13188.89,
+        "junc_max_c": 72.0
+      },
+      "parsed": {
+        "vram_mib": {
+          "weights": 12464.42,
+          "gdn_state": 149.62,
+          "kv_cache": 208.0,
+          "scratch": 146.12,
+          "total_alloc": 12968.17,
+          "hip_free": 3220.0,
+          "hip_total": 16368.0
+        },
+        "prefill_bench": {
+          "tokens": 2048,
+          "ub": 512,
+          "time_ms": 2485.97,
+          "tps": 823.82,
+          "ms_per_ub512": 621.49,
+          "last_tok": 65833
+        },
+        "verify_bench": {
+          "n": 2,
+          "k_accept": 1,
+          "iters": 8,
+          "pos": 2058,
+          "verify_ms": 36.94,
+          "commit_ms": 0.44,
+          "total_ms": 37.38,
+          "eff_tps_full": 53.5,
+          "eff_tps_acc": 26.75,
+          "last_tok": 2850
+        }
+      }
+    },
+    "verify_n7_k4": {
+      "name": "verify_n7_k4",
+      "wall_s": 29.0299,
+      "telemetry": {
+        "n_samples": 1119,
+        "power_avg_w": 203.84,
+        "power_max_w": 215.0,
+        "sclk_avg_mhz": 2154.0,
+        "mclk_min_mhz": 1074.0,
+        "mclk_max_mhz": 1074.0,
+        "max_gtt_delta_mib": 0.0156,
+        "post_gtt_delta_mib": 0.0,
+        "max_vram_mib": 13188.88,
+        "junc_max_c": 72.0
+      },
+      "parsed": {
+        "vram_mib": {
+          "weights": 12464.42,
+          "gdn_state": 149.62,
+          "kv_cache": 208.0,
+          "scratch": 146.12,
+          "total_alloc": 12968.17,
+          "hip_free": 3220.0,
+          "hip_total": 16368.0
+        },
+        "prefill_bench": {
+          "tokens": 2048,
+          "ub": 512,
+          "time_ms": 2484.85,
+          "tps": 824.19,
+          "ms_per_ub512": 621.21,
+          "last_tok": 65833
+        },
+        "verify_bench": {
+          "n": 7,
+          "k_accept": 4,
+          "iters": 8,
+          "pos": 2088,
+          "verify_ms": 42.67,
+          "commit_ms": 0.5,
+          "total_ms": 43.17,
+          "eff_tps_full": 162.15,
+          "eff_tps_acc": 92.66,
+          "last_tok": 198
+        }
+      }
+    }
+  },
+  "rocprof_verify_n8": {
+    "dispatches_per_verify_commit_cycle": 714,
+    "gpu_active_ms_per_cycle": 34.5841,
+    "kernels": [
+      {
+        "kernel": "mmvq_w4_g256_smalln<8>",
+        "calls_per_cycle": 176.0,
+        "ms_per_cycle": 14.0572,
+        "mean_us": 79.87
+      },
+      {
+        "kernel": "mmvq_w4_g256_smalln_dual<8>",
+        "calls_per_cycle": 64.0,
+        "ms_per_cycle": 12.715,
+        "mean_us": 198.673
+      },
+      {
+        "kernel": "gdn_verify_readonly_f32_kernel",
+        "calls_per_cycle": 48.0,
+        "ms_per_cycle": 1.3746,
+        "mean_us": 28.637
+      },
+      {
+        "kernel": "mmvq_w4_g256_smalln_qkv<8>",
+        "calls_per_cycle": 16.0,
+        "ms_per_cycle": 1.3673,
+        "mean_us": 85.457
+      },
+      {
+        "kernel": "mmvq_w8_row_smalln<8>",
+        "calls_per_cycle": 1.0,
+        "ms_per_cycle": 1.3273,
+        "mean_us": 1327.318
+      },
+      {
+        "kernel": "quant_swiglu_h1024_a8_split_kernel",
+        "calls_per_cycle": 64.0,
+        "ms_per_cycle": 0.896,
+        "mean_us": 13.999
+      },
+      {
+        "kernel": "quant_add_rmsnorm_h1024_a8_split_kernel<5>",
+        "calls_per_cycle": 127.0,
+        "ms_per_cycle": 0.8253,
+        "mean_us": 6.498
+      },
+      {
+        "kernel": "quant_postgate_gdn_h1024_a8_split_kernel<6>",
+        "calls_per_cycle": 48.0,
+        "ms_per_cycle": 0.5906,
+        "mean_us": 12.304
+      },
+      {
+        "kernel": "gdn_s_commit_all_f32_kernel",
+        "calls_per_cycle": 1.0,
+        "ms_per_cycle": 0.4149,
+        "mean_us": 414.939
+      },
+      {
+        "kernel": "quant_postgate_gqa_h1024_a8_split_kernel<6>",
+        "calls_per_cycle": 16.0,
+        "ms_per_cycle": 0.2158,
+        "mean_us": 13.486
+      },
+      {
+        "kernel": "gdn_conv1d_silu_readonly_f32_kernel",
+        "calls_per_cycle": 48.0,
+        "ms_per_cycle": 0.2087,
+        "mean_us": 4.349
+      },
+      {
+        "kernel": "mmvq_w4_g256_smalln_smallm<8>",
+        "calls_per_cycle": 48.0,
+        "ms_per_cycle": 0.2003,
+        "mean_us": 4.172
+      },
+      {
+        "kernel": "argmax_f32_kernel",
+        "calls_per_cycle": 1.0,
+        "ms_per_cycle": 0.1409,
+        "mean_us": 140.9
+      },
+      {
+        "kernel": "gqa_attn_causal_kernel<true>",
+        "calls_per_cycle": 16.0,
+        "ms_per_cycle": 0.0748,
+        "mean_us": 4.677
+      },
+      {
+        "kernel": "gqa_kv_norm_rope_store_kernel<true, false>",
+        "calls_per_cycle": 16.0,
+        "ms_per_cycle": 0.063,
+        "mean_us": 3.936
+      },
+      {
+        "kernel": "gqa_q_norm_rope_f32_kernel<false>",
+        "calls_per_cycle": 16.0,
+        "ms_per_cycle": 0.055,
+        "mean_us": 3.439
+      },
+      {
+        "kernel": "gdn_conv1d_commit_all_f32_kernel",
+        "calls_per_cycle": 1.0,
+        "ms_per_cycle": 0.0319,
+        "mean_us": 31.95
+      },
+      {
+        "kernel": "quant_rmsnorm_h1024_a8_split_kernel<5>",
+        "calls_per_cycle": 1.0,
+        "ms_per_cycle": 0.0106,
+        "mean_us": 10.61
+      },
+      {
+        "kernel": "copy_dflash_tap_f32_kernel",
+        "calls_per_cycle": 5.0,
+        "ms_per_cycle": 0.0097,
+        "mean_us": 1.944
+      },
+      {
+        "kernel": "quant_add_output_norm_a8_kernel",
+        "calls_per_cycle": 1.0,
+        "ms_per_cycle": 0.0051,
+        "mean_us": 5.13
+      }
+    ]
+  },
+  "live_27b_rollback": {
+    "name": "live_27b_rollback",
+    "wall_s": 25.8959,
+    "telemetry": {
+      "n_samples": 998,
+      "power_avg_w": 136.85,
+      "power_max_w": 169.0,
+      "sclk_avg_mhz": 2319.5,
+      "mclk_min_mhz": 1074.0,
+      "mclk_max_mhz": 1074.0,
+      "max_gtt_delta_mib": 0.0156,
+      "post_gtt_delta_mib": 0.0,
+      "max_vram_mib": 13188.88,
+      "junc_max_c": 62.0
+    },
+    "parsed": {
+      "vram_mib": {
+        "weights": 12464.42,
+        "gdn_state": 149.62,
+        "kv_cache": 208.0,
+        "scratch": 146.12,
+        "total_alloc": 12968.17,
+        "hip_free": 3220.0,
+        "hip_total": 16368.0
+      },
+      "rollback_parity": {
+        "prompt": "16",
+        "verify_n": "8",
+        "commit_k": "3",
+        "tail": "16",
+        "exact_matches": "19/19",
+        "status": "PASS"
+      }
+    }
+  },
+  "postflight": {
+    "gtt_bytes": 19943424,
+    "gtt_delta_mib": 0.0,
+    "vram_mib": 12622.48
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "name": "needle_128k_clean",
+  "sources": "MIT llama.cpp (src/docs/tools) + Public Domain Project Gutenberg #1661",
+  "snap_pos": 126212,
+  "total_tokens": 126260,
+  "ids_csv": "needle_128k_clean_ids.csv",
+  "ids_sha256": "a5c82176fdf171981d37bafa41dc0c954df5f98de0b59976b675777ec59428cc",
+  "probes": [
+    {
+      "marker": "FOXTROT",
+      "code": "4729",
+      "depth_pct": 10,
+      "needle_tok_pos": 12751,
+      "logit_pos": 126216,
+      "expect_seq": [
+        19,
+        22,
+        17,
+        24
+      ]
+    },
+    {
+      "marker": "GOLF",
+      "code": "8306",
+      "depth_pct": 30,
+      "needle_tok_pos": 37976,
+      "logit_pos": 126225,
+      "expect_seq": [
+        23,
+        18,
+        15,
+        21
+      ]
+    },
+    {
+      "marker": "HOTEL",
+      "code": "1954",
+      "depth_pct": 50,
+      "needle_tok_pos": 63028,
+      "logit_pos": 126234,
+      "expect_seq": [
+        16,
+        24,
+        20,
+        19
+      ]
+    },
+    {
+      "marker": "INDIA",
+      "code": "6283",
+      "depth_pct": 70,
+      "needle_tok_pos": 88387,
+      "logit_pos": 126243,
+      "expect_seq": [
+        21,
+        17,
+        23,
+        18
+      ]
+    },
+    {
+      "marker": "JULIET",
+      "code": "9517",
+      "depth_pct": 90,
+      "needle_tok_pos": 113536,
+      "logit_pos": 126254,
+      "expect_seq": [
+        24,
+        20,
+        16,
+        22
+      ]
+    }
+  ]
+}

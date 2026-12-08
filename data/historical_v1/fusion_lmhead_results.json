@@ -1,0 +1,463 @@
+{
+  "preflight": {
+    "dpm_level": "manual",
+    "power_cap_w": 215.0,
+    "mclk_mhz": 1074.0,
+    "sclk_mhz": 5.0,
+    "gtt0_bytes": 19943424,
+    "gtt0_mib": 19.0195,
+    "vram0_mib": 16.39,
+    "rocr_visible_devices": "1"
+  },
+  "unit_tests": {
+    "wall_s": 7.5702,
+    "telemetry": {
+      "n_samples": 293,
+      "power_avg_w": 93.92,
+      "power_max_w": 110.0,
+      "sclk_avg_mhz": 1682.8,
+      "mclk_min_mhz": 1074.0,
+      "mclk_max_mhz": 1074.0,
+      "max_gtt_delta_mib": 0.0234,
+      "post_gtt_delta_mib": 0.0,
+      "max_vram_mib": 788.97,
+      "junc_max_c": 61.0
+    },
+    "stdout": "=== Test 1: RMSNorm + H_1024 + A8_split + w4_g256 ===\n  exact_grid M=256 N=64 K=5120 (1p_8x4) RelErr(vs_qref)=1.073e-07  RelErr(vs_FP32_unrot)=1.617e-07  PASS\n  exact_grid M=300 N=17 K=5120 (tail 8x4) RelErr(vs_qref)=6.196e-08  RelErr(vs_FP32_unrot)=1.740e-07  PASS\n  exact_grid M=96  N=17 K=5120 (32x16) RelErr(vs_qref)=6.792e-08  RelErr(vs_FP32_unrot)=1.727e-07  PASS\n  exact_grid M=5120 N=8 K=5120 (32x16) RelErr(vs_qref)=7.775e-08  RelErr(vs_FP32_unrot)=1.671e-07  PASS\n  exact_grid M=256 N=1  K=5120 (smallm) RelErr(vs_qref)=0.000e+00  RelErr(vs_FP32_unrot)=1.339e-07  PASS\n  exact_grid M=96  N=1  K=5120 (smallm) RelErr(vs_qref)=1.394e-07  RelErr(vs_FP32_unrot)=2.156e-07  PASS\n  exact_grid M=1024 N=1 K=5120 (splitk2) RelErr(vs_qref)=1.312e-07  RelErr(vs_FP32_unrot)=1.909e-07  PASS\n  exact_grid M=5120 N=1 K=6144 (splitk2) RelErr(vs_qref)=1.179e-07  RelErr(vs_FP32_unrot)=1.671e-07  PASS\n  gauss_rand M=5120 N=1 K=6144 (splitk2) RelErr(vs_qref)=1.512e-07  RelErr(vs_FP32_unrot)=9.073e-03  PASS\n  gauss_rand M=300 N=69 K=5120 (tail 8x4) RelErr(vs_qref)=5.267e-05  RelErr(vs_FP32_unrot)=9.382e-03  PASS\n=== Test 2: PostGate (K=6144), SwiGLU (K=17408), W8_ROW mmvq_n1 ===\n  PostGate_GDN_H1024 (K=6144)        RelErr(vs_qref)=1.104e-04  RelErr(vs_FP32)=9.594e-03  PASS\n  PostGate_GQA_H1024 (K=6144)        RelErr(vs_qref)=9.512e-05  RelErr(vs_FP32)=9.433e-03  PASS\n  SwiGLU_H1024 (K=17408)             RelErr(vs_qref)=6.722e-08  RelErr(vs_FP32)=1.052e-02  PASS\n  RMSNorm_A8 + W8_ROW mmvq_n1        RelErr(vs_qref)=0.000e+00  PASS\n=== Test 3: GDN Chunked Prefill (n=16,37,64,512) vs Sequential Decode & CPU FP32 ===\n  n=16  Prefill vs CPU   : MaxAbs(out)=1.863e-09  MaxAbs(S)=5.960e-08\n  n=16  Prefill vs Decode: MaxAbs(out)=1.397e-09  MaxAbs(S)=6.333e-08  MaxAbs(conv)=0.000e+00  PASS\n  n=37  Prefill vs Decode: MaxAbs(out)=3.725e-09  MaxAbs(S)=1.118e-08  MaxAbs(conv)=0.000e+00  PASS\n  n=64  Prefill vs Decode: MaxAbs(out)=3.725e-09  MaxAbs(S)=9.686e-08  MaxAbs(conv)=0.000e+00  PASS\n  n=512 Prefill vs Decode: MaxAbs(out)=4.540e-09  MaxAbs(S)=1.341e-07  MaxAbs(conv)=0.000e+00  PASS\n=== Test 4: GQA QK-Norm + Partial NeoX RoPE + Q8Q4/F16 KV + Split-K ===\n  F16  prefill (n=300): RelErr(vs_FP32)=3.020e-04  PASS\n  F16  splitK  (p=300): RelErr(vs_FP32)=2.376e-04  PASS\n  F16  flash   (n=64, pos=0): RelErr(vs_FP32)=2.898e-04  PASS\n  F16  flash   (n=64, pos=256): RelErr(vs_FP32)=3.355e-04  PASS\n  Q8Q4 prefill (n=300): RelErr(vs_qref)=2.812e-04  RelErr(vs_FP32)=9.667e-02  PASS\n  Q8Q4 splitK  (p=300): RelErr(vs_qref)=1.789e-05  RelErr(vs_FP32)=1.059e-01  PASS\n  Q8Q4 flash   (n=64, pos=0): RelErr(vs_qref)=2.676e-04  PASS\n  Q8Q4 flash   (n=64, pos=256): RelErr(vs_qref)=3.153e-04  PASS\n=== Test 5: Synthetic 4-Layer .goss End-to-End GossLoader + GossEngine ===\n  Synthetic 4L (F16  W8_ROW       ) prefill(n=8) vs 8x1 decode: RelErr(logits)=9.596e-03  finite=1  PASS\n  Synthetic 4L (Q8Q4 W8_ROW       ) prefill(n=8) vs 8x1 decode: RelErr(logits)=1.474e-02  finite=1  PASS\n  Synthetic 4L (Q8Q4 W4_G256 unrot) prefill(n=8) vs 8x1 decode: RelErr(logits)=1.873e-02  finite=1  PASS\n  Synthetic 4L (Q8Q4 W4_G256 H1024) prefill(n=8) vs 8x1 decode: RelErr(logits)=1.467e-02  finite=1  PASS\n=== Test 6: HIP-Graphed n=1 Decode vs --no-hip-graph Bit-Exact Parity ===\n  Q8Q4 W8_ROW        seq1        (32+32): tok_match=1 MaxAbs=0.000e+00 nodes=48 PASS\n  Q8Q4 W8_ROW        after_reset (16+16): tok_match=1 MaxAbs=0.000e+00 nodes=48 PASS\n  F16  W8_ROW        seq1        (32+32): tok_match=1 MaxAbs=0.000e+00 nodes=48 PASS\n  F16  W8_ROW        after_reset (16+16): tok_match=1 MaxAbs=0.000e+00 nodes=48 PASS\n  Q8Q4 W4_G256 unrot seq1        (32+32): tok_match=1 MaxAbs=0.000e+00 nodes=48 PASS\n  Q8Q4 W4_G256 unrot after_reset (16+16): tok_match=1 MaxAbs=0.000e+00 nodes=48 PASS\n  Q8Q4 W4_G256 H1024 seq1        (32+32): tok_match=1 MaxAbs=0.000e+00 nodes=48 PASS\n  Q8Q4 W4_G256 H1024 after_reset (16+16): tok_match=1 MaxAbs=0.000e+00 nodes=48 PASS\n=== Test 7: Fused Kernels & W4_G256 lm_head Parity ===\n  add_rmsnorm_h1024 (N=1 )        MaxAbs(X)=0.000e+00  MaxAbs(Da)=0.000e+00  A8_exact=1  PASS\n  add_rmsnorm_h1024 (N=16)        MaxAbs(X)=0.000e+00  MaxAbs(Da)=0.000e+00  A8_exact=1  PASS\n  add_output_norm_a8 (K=5120)     MaxAbs(X)=0.000e+00  MaxAbs(Da)=0.000e+00  A8_exact=1  PASS\n  add_output_norm_a8_split (5120) MaxAbs(X)=0.000e+00  MaxAbs(Da)=0.000e+00  A8_exact=1  PASS\n  mmvq_dual (M=17408, K=5120)     RelErr=(0.00e+00,0.00e+00) MaxAbs=(0.00e+00,0.00e+00) PASS\n  mmvq_dual (M=300  , K=5120)     RelErr=(9.18e-08,8.71e-08) MaxAbs=(5.72e-06,3.81e-06) PASS\n  mmvq_qkv (12288/1024/1024)  RelErr=(0.00e+00,9.71e-08,9.19e-08) MaxAbsQ=0.00e+00 PASS\n  mmvq_qkv (300/100/77)  RelErr=(1.01e-07,7.22e-08,9.05e-08) MaxAbsQ=7.63e-06 PASS\n  lm_head W4_G256 unrot   (M=4104)  RelErr(vs_qref)=8.374e-08  PASS\n  lm_head W4_G256 H_1024  (M=4104)  RelErr(vs_qref)=8.203e-08  PASS\n\n=== UNIT TEST SUMMARY: ALL PASSED ===\n"
+  },
+  "w8head_graph_on": {
+    "name": "w8head_graph_on",
+    "wall_s": 33.2735,
+    "telemetry": {
+      "n_samples": 1286,
+      "power_avg_w": 180.81,
+      "power_max_w": 215.0,
+      "sclk_avg_mhz": 2218.2,
+      "mclk_min_mhz": 1074.0,
+      "mclk_max_mhz": 1074.0,
+      "max_gtt_delta_mib": 0.0156,
+      "post_gtt_delta_mib": 0.0,
+      "max_vram_mib": 13156.82,
+      "junc_max_c": 76.0
+    },
+    "parsed": {
+      "model_line": "Model      : models/daisyrose-27b-v0-w8head.goss (L=64 D=5120 FF=17408 V=135400 head=W8_ROW[unrot])",
+      "config_line": "Config     : ub=512 ctx=8192 kv_type=q8q4 hip_graph=on load_s=28.41",
+      "vram_mib": {
+        "weights": 12464.42,
+        "gdn_state": 149.62,
+        "kv_cache": 208.0,
+        "scratch": 114.11,
+        "total_alloc": 12936.16,
+        "hip_free": 3252.0,
+        "hip_total": 16368.0
+      },
+      "prefill_bench": {
+        "tokens": 2048,
+        "ub": 512,
+        "time_ms": 2497.29,
+        "tps": 820.09,
+        "ms_per_ub512": 624.32,
+        "last_tok": 65833
+      },
+      "decode_bench": {
+        "tokens": 64,
+        "pos": 2114,
+        "time_ms": 2127.02,
+        "tps": 30.09,
+        "ms_per_tok": 33.23,
+        "last_tok": 65964,
+        "graph_nodes": 723
+      }
+    }
+  },
+  "w8head_graph_off": {
+    "name": "w8head_graph_off",
+    "wall_s": 33.1661,
+    "telemetry": {
+      "n_samples": 1281,
+      "power_avg_w": 177.79,
+      "power_max_w": 215.0,
+      "sclk_avg_mhz": 2206.2,
+      "mclk_min_mhz": 1074.0,
+      "mclk_max_mhz": 1074.0,
+      "max_gtt_delta_mib": 0.0156,
+      "post_gtt_delta_mib": 0.0,
+      "max_vram_mib": 13156.81,
+      "junc_max_c": 75.0
+    },
+    "parsed": {
+      "model_line": "Model      : models/daisyrose-27b-v0-w8head.goss (L=64 D=5120 FF=17408 V=135400 head=W8_ROW[unrot])",
+      "config_line": "Config     : ub=512 ctx=8192 kv_type=q8q4 hip_graph=off load_s=28.30",
+      "vram_mib": {
+        "weights": 12464.42,
+        "gdn_state": 149.62,
+        "kv_cache": 208.0,
+        "scratch": 114.11,
+        "total_alloc": 12936.16,
+        "hip_free": 3252.0,
+        "hip_total": 16368.0
+      },
+      "prefill_bench": {
+        "tokens": 2048,
+        "ub": 512,
+        "time_ms": 2479.27,
+        "tps": 826.05,
+        "ms_per_ub512": 619.82,
+        "last_tok": 65833
+      },
+      "decode_bench": {
+        "tokens": 64,
+        "pos": 2114,
+        "time_ms": 2129.78,
+        "tps": 30.05,
+        "ms_per_tok": 33.28,
+        "last_tok": 65964,
+        "graph_nodes": 0
+      }
+    }
+  },
+  "rocprof_723": {
+    "dispatches_total": 7953,
+    "dispatches_per_tok": 723,
+    "gpu_active_ms_per_tok": 29.9599,
+    "kernels": [
+      {
+        "kernel": "mmvq_w4_g256_n1_dual",
+        "calls_per_tok": 64.0,
+        "ms_per_tok": 11.24,
+        "mean_us": 175.625
+      },
+      {
+        "kernel": "mmvq_w4_g256_n1",
+        "calls_per_tok": 112.0,
+        "ms_per_tok": 10.3343,
+        "mean_us": 92.27
+      },
+      {
+        "kernel": "mmvq_w4_g256_n1_splitk2",
+        "calls_per_tok": 64.0,
+        "ms_per_tok": 2.1692,
+        "mean_us": 33.895
+      },
+      {
+        "kernel": "mmvq_w8_row_n1",
+        "calls_per_tok": 1.0,
+        "ms_per_tok": 1.2999,
+        "mean_us": 1299.894
+      },
+      {
+        "kernel": "mmvq_w4_g256_n1_qkv",
+        "calls_per_tok": 16.0,
+        "ms_per_tok": 1.2864,
+        "mean_us": 80.402
+      },
+      {
+        "kernel": "quant_swiglu_h1024_a8_split_kernel",
+        "calls_per_tok": 64.0,
+        "ms_per_tok": 0.8784,
+        "mean_us": 13.724
+      },
+      {
+        "kernel": "gdn_recurrent_f32_kernel",
+        "calls_per_tok": 48.0,
+        "ms_per_tok": 0.8021,
+        "mean_us": 16.71
+      },
+      {
+        "kernel": "quant_add_rmsnorm_h1024_a8_split_kernel<5>",
+        "calls_per_tok": 127.0,
+        "ms_per_tok": 0.6745,
+        "mean_us": 5.311
+      },
+      {
+        "kernel": "quant_postgate_gdn_h1024_a8_split_kernel<6>",
+        "calls_per_tok": 48.0,
+        "ms_per_tok": 0.5131,
+        "mean_us": 10.69
+      },
+      {
+        "kernel": "quant_postgate_gqa_h1024_a8_split_kernel<6>",
+        "calls_per_tok": 16.0,
+        "ms_per_tok": 0.2075,
+        "mean_us": 12.971
+      },
+      {
+        "kernel": "argmax_f32_kernel",
+        "calls_per_tok": 1.0,
+        "ms_per_tok": 0.1399,
+        "mean_us": 139.915
+      },
+      {
+        "kernel": "gdn_conv1d_silu_f32_kernel",
+        "calls_per_tok": 48.0,
+        "ms_per_tok": 0.1172,
+        "mean_us": 2.442
+      },
+      {
+        "kernel": "mmvq_w4_g256_n1_smallm",
+        "calls_per_tok": 48.0,
+        "ms_per_tok": 0.1106,
+        "mean_us": 2.304
+      },
+      {
+        "kernel": "gqa_kv_norm_rope_store_kernel<true, true>",
+        "calls_per_tok": 16.0,
+        "ms_per_tok": 0.0557,
+        "mean_us": 3.479
+      },
+      {
+        "kernel": "gqa_q_norm_rope_f32_kernel<true>",
+        "calls_per_tok": 16.0,
+        "ms_per_tok": 0.0498,
+        "mean_us": 3.116
+      },
+      {
+        "kernel": "gqa_attn_decode_splitk_kernel<true, true>",
+        "calls_per_tok": 16.0,
+        "ms_per_tok": 0.0409,
+        "mean_us": 2.558
+      },
+      {
+        "kernel": "gqa_attn_decode_reduce_kernel",
+        "calls_per_tok": 16.0,
+        "ms_per_tok": 0.0247,
+        "mean_us": 1.542
+      },
+      {
+        "kernel": "quant_rmsnorm_h1024_a8_split_kernel<5>",
+        "calls_per_tok": 1.0,
+        "ms_per_tok": 0.0104,
+        "mean_us": 10.4
+      },
+      {
+        "kernel": "quant_add_output_norm_a8_kernel",
+        "calls_per_tok": 1.0,
+        "ms_per_tok": 0.0052,
+        "mean_us": 5.15
+      }
+    ]
+  },
+  "w4head_h1024": {
+    "name": "w4head_h1024",
+    "wall_s": 32.5215,
+    "telemetry": {
+      "n_samples": 1256,
+      "power_avg_w": 179.7,
+      "power_max_w": 215.0,
+      "sclk_avg_mhz": 2223.8,
+      "mclk_min_mhz": 1074.0,
+      "mclk_max_mhz": 1074.0,
+      "max_gtt_delta_mib": 0.0156,
+      "post_gtt_delta_mib": 0.0,
+      "max_vram_mib": 12830.8,
+      "junc_max_c": 72.0
+    },
+    "parsed": {
+      "model_line": "Model      : models/daisyrose-27b-v0-w4head-h1024.goss (L=64 D=5120 FF=17408 V=135400 head=W4_G256[H1024])",
+      "config_line": "Config     : ub=512 ctx=8192 kv_type=q8q4 hip_graph=on load_s=27.69",
+      "vram_mib": {
+        "weights": 12138.51,
+        "gdn_state": 149.62,
+        "kv_cache": 208.0,
+        "scratch": 114.11,
+        "total_alloc": 12610.24,
+        "hip_free": 3578.0,
+        "hip_total": 16368.0
+      },
+      "prefill_bench": {
+        "tokens": 2048,
+        "ub": 512,
+        "time_ms": 2487.62,
+        "tps": 823.28,
+        "ms_per_ub512": 621.91,
+        "last_tok": 65833
+      },
+      "decode_bench": {
+        "tokens": 64,
+        "pos": 2114,
+        "time_ms": 2090.42,
+        "tps": 30.62,
+        "ms_per_tok": 32.66,
+        "last_tok": 2026,
+        "graph_nodes": 723
+      }
+    }
+  },
+  "w4head_unrot": {
+    "name": "w4head_unrot",
+    "wall_s": 32.3458,
+    "telemetry": {
+      "n_samples": 1249,
+      "power_avg_w": 177.9,
+      "power_max_w": 215.0,
+      "sclk_avg_mhz": 2216.4,
+      "mclk_min_mhz": 1074.0,
+      "mclk_max_mhz": 1074.0,
+      "max_gtt_delta_mib": 0.0156,
+      "post_gtt_delta_mib": 0.0,
+      "max_vram_mib": 12830.82,
+      "junc_max_c": 72.0
+    },
+    "parsed": {
+      "model_line": "Model      : models/daisyrose-27b-v0-w4head-unrot.goss (L=64 D=5120 FF=17408 V=135400 head=W4_G256[unrot])",
+      "config_line": "Config     : ub=512 ctx=8192 kv_type=q8q4 hip_graph=on load_s=27.51",
+      "vram_mib": {
+        "weights": 12138.51,
+        "gdn_state": 149.62,
+        "kv_cache": 208.0,
+        "scratch": 114.11,
+        "total_alloc": 12610.24,
+        "hip_free": 3578.0,
+        "hip_total": 16368.0
+      },
+      "prefill_bench": {
+        "tokens": 2048,
+        "ub": 512,
+        "time_ms": 2485.26,
+        "tps": 824.06,
+        "ms_per_ub512": 621.32,
+        "last_tok": 65833
+      },
+      "decode_bench": {
+        "tokens": 64,
+        "pos": 2114,
+        "time_ms": 2084.06,
+        "tps": 30.71,
+        "ms_per_tok": 32.56,
+        "last_tok": 3056,
+        "graph_nodes": 723
+      }
+    }
+  },
+  "kld_256": {
+    "n_tokens": 256,
+    "d_model": 5120,
+    "vocab_size": 135400,
+    "graph_nodes_logits": 722,
+    "variants": [
+      {
+        "label": "W4_G256 (unrot)",
+        "is_h1024": false,
+        "n_tokens": 256,
+        "kl_fwd_mean": 0.020441364,
+        "kl_fwd_p50": 0.012506351,
+        "kl_fwd_p95": 0.069271075,
+        "kl_fwd_max": 0.160214105,
+        "kl_rev_mean": 0.019607129,
+        "kl_rev_p95": 0.063555164,
+        "kl_rev_max": 0.143131823,
+        "top1_hits": 237,
+        "top1_pct": 92.5781,
+        "top5_pct": 89.4531,
+        "logit_rmse_mean": 0.348599695,
+        "logit_max_abs": 4.682775974
+      },
+      {
+        "label": "W4_G256 (H_1024)",
+        "is_h1024": true,
+        "n_tokens": 256,
+        "kl_fwd_mean": 0.008992509,
+        "kl_fwd_p50": 0.00687084,
+        "kl_fwd_p95": 0.024897174,
+        "kl_fwd_max": 0.055813523,
+        "kl_rev_mean": 0.009053828,
+        "kl_rev_p95": 0.025629097,
+        "kl_rev_max": 0.05418993,
+        "top1_hits": 243,
+        "top1_pct": 94.9219,
+        "top5_pct": 93.8281,
+        "logit_rmse_mean": 0.206971024,
+        "logit_max_abs": 1.335092068
+      }
+    ],
+    "telemetry": {
+      "n_samples": 1576,
+      "power_avg_w": 139.18,
+      "power_max_w": 142.0,
+      "sclk_avg_mhz": 2314.5,
+      "mclk_min_mhz": 1074.0,
+      "mclk_max_mhz": 1074.0,
+      "max_gtt_delta_mib": 0.0195,
+      "post_gtt_delta_mib": 0.0,
+      "max_vram_mib": 12963.1,
+      "junc_max_c": 57.0
+    }
+  },
+  "server_smoke": {
+    "status": "PASS",
+    "exit_code": 0,
+    "saw_done": true,
+    "response_text": "Hello, and 2+2 equals 4.",
+    "timings": {
+      "cache_n": 0,
+      "predicted_ms": 366.616295,
+      "predicted_n": 11,
+      "predicted_per_second": 30.00412188443506,
+      "prompt_ms": 122.267676,
+      "prompt_n": 25,
+      "prompt_per_second": 204.46941348586688
+    },
+    "usage": {
+      "completion_tokens": 11,
+      "prompt_tokens": 25,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 36
+    },
+    "telemetry": {
+      "n_samples": 1126,
+      "power_avg_w": 124.95,
+      "power_max_w": 140.0,
+      "sclk_avg_mhz": 2281.7,
+      "mclk_min_mhz": 1074.0,
+      "mclk_max_mhz": 1074.0,
+      "max_gtt_delta_mib": 0.0156,
+      "post_gtt_delta_mib": 0.0,
+      "max_vram_mib": 13156.82,
+      "junc_max_c": 58.0
+    },
+    "clean_shutdown_msg": true
+  },
+  "postflight": {
+    "gtt_bytes": 19943424,
+    "gtt_delta_mib": 0.0,
+    "vram_mib": 12622.39
+  },
+  "bf16_slice32": [
+    {
+      "variant": "W8_ROW",
+      "n_tokens": 32,
+      "kl_fwd_mean": 0.0011699079469786238,
+      "kl_fwd_p95": 0.0031437014202673644,
+      "kl_fwd_max": 0.0035247307858816174,
+      "top1_hits": 31,
+      "top1_pct": 96.875,
+      "top5_pct": 98.125,
+      "logit_rmse_mean": 0.06164131371814857
+    },
+    {
+      "variant": "W4_G256 (unrot)",
+      "n_tokens": 32,
+      "kl_fwd_mean": 0.026039178492545053,
+      "kl_fwd_p95": 0.061070023409921376,
+      "kl_fwd_max": 0.0924448392091029,
+      "top1_hits": 27,
+      "top1_pct": 84.375,
+      "top5_pct": 89.375,
+      "logit_rmse_mean": 0.3274459848689284
+    },
+    {
+      "variant": "W4_G256 (H_1024)",
+      "n_tokens": 32,
+      "kl_fwd_mean": 0.014565878309588134,
+      "kl_fwd_p95": 0.02900048921757878,
+      "kl_fwd_max": 0.04878148428558527,
+      "top1_hits": 28,
+      "top1_pct": 87.5,
+      "top5_pct": 92.5,
+      "logit_rmse_mean": 0.20492008094785147
+    }
+  ]
+}

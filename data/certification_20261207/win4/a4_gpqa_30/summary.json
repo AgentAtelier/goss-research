@@ -1,0 +1,26 @@
+{
+  "benchmark": "fingertap/GPQA-Diamond",
+  "total": 30,
+  "expected_total": 30,
+  "full_dataset_total": 198,
+  "correct": 22,
+  "accuracy": 0.7333333333333333,
+  "accuracy_pct": 73.33333333333333,
+  "wilson_95_ci": [
+    0.5555,
+    0.8582
+  ],
+  "parse_failures": 3,
+  "natural_closed_count": 26,
+  "natural_closed_correct": 20,
+  "budget_hit_count": 4,
+  "budget_hit_correct": 2,
+  "finish_length": 5,
+  "mean_completion_tokens": 3157.7,
+  "mean_thinking_tokens": 1418.1,
+  "mean_decode_tok_s": 95.44,
+  "median_decode_tok_s": 91.82,
+  "mean_spec_tau": 4.202,
+  "total_sam_hits": 0,
+  "wall_s": 1081.02
+}

@@ -1,0 +1,837 @@
+{
+  "tool": "goss2/tools/build_external_corpus.py",
+  "corpus_csv": "data/corpus_ext_131k_ids.csv",
+  "corpus_sha256": "8e8d30f436bfe44f53dbd27dc6bfb908e8d428ed0c53fef6a537882d15202707",
+  "n_tokens": 131072,
+  "block_tokens": 256,
+  "n_blocks": 512,
+  "mix": "strict alternating 256-token external Code (llama.cpp src/tools/scripts) and 256-token external Prose (Holmes + llama.cpp docs)",
+  "vocab_size": 135400,
+  "shingle_tokens": 16,
+  "internal_duplicate_16grams": 0,
+  "overlap_with_calib_and_eval_16grams": 0,
+  "rejected_candidate_blocks": 797,
+  "recommended_matched_tail": {
+    "match_tail": 128000,
+    "score_len": 512,
+    "populates": [
+      2048,
+      8192,
+      32768,
+      64000,
+      96000,
+      126000
+    ],
+    "note": "Scores identical tokens [128000..128511] (256 code + 256 prose) at every prefix length."
+  },
+  "checked_calib_and_eval_bins": [
+    {
+      "path": "goss/quantization/gptq_v05/calib_tokens_32x2048.bin",
+      "sha256": "a64f0c98abab4f12a37658868530e6258263262ad7ac212bb9b71416583cc4a4"
+    },
+    {
+      "path": "goss/results/quality_sprint_20261128/calib_md_32x2048.bin",
+      "sha256": "a9c42adbdf501de3bfeb71b00dff0a5521284f59f256f5b33511a3bd871e536f"
+    },
+    {
+      "path": "goss/evaluation/step2_autoround_probe/calib_tokens_v06_64x512.bin",
+      "sha256": "dda43254b3ec151c299159200bfb3a018d162b3c2ccaa57d098ce973e9ca48dc"
+    },
+    {
+      "path": "goss/evaluation/quality_gate_a/code_2k.bin",
+      "sha256": "996d50178261d98485c12ccff5de07660f2cac5a880a46141e8ac3fafac393a0"
+    },
+    {
+      "path": "goss/evaluation/quality_gate_a/json_tool_2k.bin",
+      "sha256": "12bdb404eb10c351ab205285eec5b20ef0b0d9f7ef3bd7e29b51f47f08109f34"
+    },
+    {
+      "path": "goss/evaluation/quality_gate_a/math_cot_2k.bin",
+      "sha256": "ae14138d8056bfd80f2ed819c24a335cfa0efe46d3829ba3cb9a474a01d0970a"
+    },
+    {
+      "path": "goss/evaluation/quality_gate_a/prose_2k.bin",
+      "sha256": "3a4da64caa0ccf2a0c0c1154c4a1af6d35e3a583145ab7be611e02815d8eb8b1"
+    },
+    {
+      "path": "goss/evaluation/roadmap_prep/longctx_32k_tokens.bin",
+      "sha256": "b5aa8a31cb78d50870617382bdf05bfb448f97d2be71c3d9c714a4d604d2fbf1"
+    },
+    {
+      "path": "goss/evaluation/step1_attribution/json_real_2k.bin",
+      "sha256": "1a55c15ef20f559a06a90cb202d6f58c4534299fe0a4a9069b0130b2f20dde5c"
+    },
+    {
+      "path": "goss/evaluation/step1_attribution/math_real_2k.bin",
+      "sha256": "7e589949d2fa6f9de015b95cad7cad4fbe07068350c3bbdfd73153ae16505a2b"
+    },
+    {
+      "path": "goss/evaluation/track2/build/repo_edit_tokens.bin",
+      "sha256": "a30843d9a51e31d5c6c131da953233e7e51aa1b9fbbdbe99dc1f15f43fbb9ac5"
+    }
+  ],
+  "sources_used": [
+    {
+      "source": "daisy-holmes-1661.txt#seg00",
+      "kind": "prose",
+      "blocks": 1,
+      "tokens": 256
+    },
+    {
+      "source": "daisy-holmes-1661.txt#seg01",
+      "kind": "prose",
+      "blocks": 2,
+      "tokens": 512
+    },
+    {
+      "source": "daisy-holmes-1661.txt#seg02",
+      "kind": "prose",
+      "blocks": 10,
+      "tokens": 2560
+    },
+    {
+      "source": "daisy-holmes-1661.txt#seg04",
+      "kind": "prose",
+      "blocks": 10,
+      "tokens": 2560
+    },
+    {
+      "source": "daisy-holmes-1661.txt#seg05",
+      "kind": "prose",
+      "blocks": 10,
+      "tokens": 2560
+    },
+    {
+      "source": "daisy-holmes-1661.txt#seg06",
+      "kind": "prose",
+      "blocks": 10,
+      "tokens": 2560
+    },
+    {
+      "source": "daisy-holmes-1661.txt#seg07",
+      "kind": "prose",
+      "blocks": 10,
+      "tokens": 2560
+    },
+    {
+      "source": "daisy-holmes-1661.txt#seg08",
+      "kind": "prose",
+      "blocks": 10,
+      "tokens": 2560
+    },
+    {
+      "source": "daisy-holmes-1661.txt#seg09",
+      "kind": "prose",
+      "blocks": 10,
+      "tokens": 2560
+    },
+    {
+      "source": "daisy-holmes-1661.txt#seg10",
+      "kind": "prose",
+      "blocks": 10,
+      "tokens": 2560
+    },
+    {
+      "source": "daisy-holmes-1661.txt#seg11",
+      "kind": "prose",
+      "blocks": 10,
+      "tokens": 2560
+    },
+    {
+      "source": "llama.cpp/docs/android.md",
+      "kind": "prose",
+      "blocks": 5,
+      "tokens": 1280
+    },
+    {
+      "source": "llama.cpp/docs/autoparser.md",
+      "kind": "prose",
+      "blocks": 11,
+      "tokens": 2816
+    },
+    {
+      "source": "llama.cpp/docs/build-profiling.md",
+      "kind": "prose",
+      "blocks": 2,
+      "tokens": 512
+    },
+    {
+      "source": "llama.cpp/docs/build-riscv64-spacemit.md",
+      "kind": "prose",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/docs/build-s390x.md",
+      "kind": "prose",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/docs/build.md",
+      "kind": "prose",
+      "blocks": 10,
+      "tokens": 2560
+    },
+    {
+      "source": "llama.cpp/docs/docker.md",
+      "kind": "prose",
+      "blocks": 2,
+      "tokens": 512
+    },
+    {
+      "source": "llama.cpp/docs/function-calling.md",
+      "kind": "prose",
+      "blocks": 6,
+      "tokens": 1536
+    },
+    {
+      "source": "llama.cpp/docs/install.md",
+      "kind": "prose",
+      "blocks": 1,
+      "tokens": 256
+    },
+    {
+      "source": "llama.cpp/docs/llguidance.md",
+      "kind": "prose",
+      "blocks": 1,
+      "tokens": 256
+    },
+    {
+      "source": "llama.cpp/docs/multi-gpu.md",
+      "kind": "prose",
+      "blocks": 10,
+      "tokens": 2560
+    },
+    {
+      "source": "llama.cpp/docs/multimodal.md",
+      "kind": "prose",
+      "blocks": 1,
+      "tokens": 256
+    },
+    {
+      "source": "llama.cpp/docs/preset.md",
+      "kind": "prose",
+      "blocks": 1,
+      "tokens": 256
+    },
+    {
+      "source": "llama.cpp/docs/release.md",
+      "kind": "prose",
+      "blocks": 2,
+      "tokens": 512
+    },
+    {
+      "source": "llama.cpp/docs/speculative.md",
+      "kind": "prose",
+      "blocks": 1,
+      "tokens": 256
+    },
+    {
+      "source": "llama.cpp/docs/xcframework.md",
+      "kind": "prose",
+      "blocks": 1,
+      "tokens": 256
+    },
+    {
+      "source": "llama.cpp/scripts/compare-llama-bench.py",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/scripts/compare-logprobs.py",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/scripts/create_ops_docs.py",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/scripts/gen-unicode-data.py",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/scripts/get_chat_template.py",
+      "kind": "code",
+      "blocks": 2,
+      "tokens": 512
+    },
+    {
+      "source": "llama.cpp/scripts/server-bench.py",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/scripts/server-test-function-call.py",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/scripts/server-test-model.py",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/scripts/server-test-parallel-tc.py",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/scripts/server-test-structured.py",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/scripts/sync_vendor.py",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/scripts/tool_bench.py",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/scripts/verify-checksum-models.py",
+      "kind": "code",
+      "blocks": 2,
+      "tokens": 512
+    },
+    {
+      "source": "llama.cpp/src/llama-adapter.cpp",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-adapter.h",
+      "kind": "code",
+      "blocks": 1,
+      "tokens": 256
+    },
+    {
+      "source": "llama.cpp/src/llama-arch.cpp",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-arch.h",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-batch.cpp",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-batch.h",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-chat.cpp",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-chat.h",
+      "kind": "code",
+      "blocks": 2,
+      "tokens": 512
+    },
+    {
+      "source": "llama.cpp/src/llama-context.cpp",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-context.h",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-cparams.h",
+      "kind": "code",
+      "blocks": 2,
+      "tokens": 512
+    },
+    {
+      "source": "llama.cpp/src/llama-ext.h",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-grammar.cpp",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-grammar.h",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-graph.cpp",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-graph.h",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-hparams.cpp",
+      "kind": "code",
+      "blocks": 2,
+      "tokens": 512
+    },
+    {
+      "source": "llama.cpp/src/llama-hparams.h",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-impl.cpp",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-impl.h",
+      "kind": "code",
+      "blocks": 2,
+      "tokens": 512
+    },
+    {
+      "source": "llama.cpp/src/llama-kv-cache-dsa-iswa.cpp",
+      "kind": "code",
+      "blocks": 1,
+      "tokens": 256
+    },
+    {
+      "source": "llama.cpp/src/llama-kv-cache-dsa-iswa.h",
+      "kind": "code",
+      "blocks": 1,
+      "tokens": 256
+    },
+    {
+      "source": "llama.cpp/src/llama-kv-cache-dsa.cpp",
+      "kind": "code",
+      "blocks": 1,
+      "tokens": 256
+    },
+    {
+      "source": "llama.cpp/src/llama-kv-cache-dsv4.cpp",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-kv-cache-dsv4.h",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/src/llama-kv-cache-iswa.cpp",
+      "kind": "code",
+      "blocks": 1,
+      "tokens": 256
+    },
+    {
+      "source": "llama.cpp/src/llama-kv-cache-msa.cpp",
+      "kind": "code",
+      "blocks": 1,
+      "tokens": 256
+    },
+    {
+      "source": "llama.cpp/src/llama-kv-cache.cpp",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-kv-cache.h",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-kv-cells.h",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-memory-hybrid-idx.cpp",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-memory-hybrid-idx.h",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-memory-hybrid-iswa.h",
+      "kind": "code",
+      "blocks": 1,
+      "tokens": 256
+    },
+    {
+      "source": "llama.cpp/src/llama-memory-recurrent.cpp",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-memory-recurrent.h",
+      "kind": "code",
+      "blocks": 2,
+      "tokens": 512
+    },
+    {
+      "source": "llama.cpp/src/llama-memory.cpp",
+      "kind": "code",
+      "blocks": 2,
+      "tokens": 512
+    },
+    {
+      "source": "llama.cpp/src/llama-memory.h",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/src/llama-mmap.cpp",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-mmap.h",
+      "kind": "code",
+      "blocks": 1,
+      "tokens": 256
+    },
+    {
+      "source": "llama.cpp/src/llama-model-loader.cpp",
+      "kind": "code",
+      "blocks": 4,
+      "tokens": 1024
+    },
+    {
+      "source": "llama.cpp/src/llama-model-loader.h",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/src/llama-model-saver.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/src/llama-model.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/src/llama-model.h",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/src/llama-moe-cache.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/src/llama-moe-cache.h",
+      "kind": "code",
+      "blocks": 1,
+      "tokens": 256
+    },
+    {
+      "source": "llama.cpp/src/llama-quant.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/src/llama-sampler.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/src/llama-vocab.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/src/llama-vocab.h",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/src/llama.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/src/unicode.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/src/unicode.h",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/tools/batched-bench/README.md",
+      "kind": "prose",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/tools/cli/README.md",
+      "kind": "prose",
+      "blocks": 6,
+      "tokens": 1536
+    },
+    {
+      "source": "llama.cpp/tools/completion/README.md",
+      "kind": "prose",
+      "blocks": 10,
+      "tokens": 2560
+    },
+    {
+      "source": "llama.cpp/tools/export-lora/README.md",
+      "kind": "prose",
+      "blocks": 1,
+      "tokens": 256
+    },
+    {
+      "source": "llama.cpp/tools/fit-params/README.md",
+      "kind": "prose",
+      "blocks": 2,
+      "tokens": 512
+    },
+    {
+      "source": "llama.cpp/tools/imatrix/README.md",
+      "kind": "prose",
+      "blocks": 5,
+      "tokens": 1280
+    },
+    {
+      "source": "llama.cpp/tools/llama-bench/README.md",
+      "kind": "prose",
+      "blocks": 10,
+      "tokens": 2560
+    },
+    {
+      "source": "llama.cpp/tools/mtmd/README-dev.md",
+      "kind": "prose",
+      "blocks": 5,
+      "tokens": 1280
+    },
+    {
+      "source": "llama.cpp/tools/mtmd/README.md",
+      "kind": "prose",
+      "blocks": 2,
+      "tokens": 512
+    },
+    {
+      "source": "llama.cpp/tools/perplexity/README.md",
+      "kind": "prose",
+      "blocks": 10,
+      "tokens": 2560
+    },
+    {
+      "source": "llama.cpp/tools/perplexity/perplexity.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/tools/quantize/README.md",
+      "kind": "prose",
+      "blocks": 9,
+      "tokens": 2304
+    },
+    {
+      "source": "llama.cpp/tools/rpc/README.md",
+      "kind": "prose",
+      "blocks": 5,
+      "tokens": 1280
+    },
+    {
+      "source": "llama.cpp/tools/server/README-dev.md",
+      "kind": "prose",
+      "blocks": 10,
+      "tokens": 2560
+    },
+    {
+      "source": "llama.cpp/tools/server/README.md",
+      "kind": "prose",
+      "blocks": 10,
+      "tokens": 2560
+    },
+    {
+      "source": "llama.cpp/tools/server/server-chat.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/tools/server/server-common.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/tools/server/server-connect.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/tools/server/server-context.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/tools/server/server-decision.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/tools/server/server-http.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/tools/server/server-mcp.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/tools/server/server-models-sched.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/tools/server/server-models.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/tools/server/server-queue.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/tools/server/server-realtime.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/tools/server/server-schema.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/tools/server/server-stream.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/tools/server/server-task.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/tools/server/server-tools.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/tools/server/server.cpp",
+      "kind": "code",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/tools/tts/README.md",
+      "kind": "prose",
+      "blocks": 1,
+      "tokens": 256
+    },
+    {
+      "source": "llama.cpp/tools/tuning/README.md",
+      "kind": "prose",
+      "blocks": 3,
+      "tokens": 768
+    },
+    {
+      "source": "llama.cpp/tools/ui/README.md",
+      "kind": "prose",
+      "blocks": 10,
+      "tokens": 2560
+    }
+  ]
+}
