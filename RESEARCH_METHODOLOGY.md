@@ -41,15 +41,15 @@ Never interpret a speedup without bit-exact or KLD/PPL parity against a trusted 
 
 ### Rule 3: Measure steady state under logged hardware telemetry
 Stateful inference engines (paged KV caches, allocator arenas, dynamic GPU clocks) make naive benchmarks misleading:
-- **Warmup matters:** `warmup=2` after pool reset measured cold pool refill (`85.0 tok/s`) rather than steady state (`77.7 tok/s`), a `6–10%` directional and level distortion. Use `warmup >= 320` or full multi-turn steady-state sessions.
+- **Warmup matters:** In our Goss paged-KV experiment, `warmup=2` after pool reset measured cold pool refill (`85.0 tok/s`) rather than steady state (`77.7 tok/s`), a `6–10%` distortion. On our system `warmup >= 320` (or full multi-turn steady-state sessions) eliminated this bias; other engines and allocators should measure their own pool/cache stabilization curve and establish an appropriate steady-state criterion.
 - **Record full condition lines:** Every throughput number needs populated context length, active working-set size, KV pool size, batch/verify width `N`, KV/weight/activation precision, and the exact prompt/corpus (long-context paging misses depend on sequence structure, not just length).
 - **Log clocks, power, and temperature (`0.2 s` polling):** On TDP-capped cards, sub-`3%` deltas require same-session alternating **ABBA** runs to control thermal/clock drift.
 
 ### Rule 4: Validate evaluation benchmarks before trusting them to rank models
 An evaluation corpus can pass zero n-gram overlap and still break ranking:
-- **Enforce precision monotonicity:** Higher-precision references (`BF16`, `W8`, `oracle`) must score lower KLD than lower-precision variants (`W4`), and restoring tensors to `BF16` must reduce KLD. `json_real_2k` failed this gate and was quarantined.
+- **Treat unexpected non-monotonicity as an investigation trigger:** Higher-precision references do not mathematically guarantee lower KLD on every input or tensor substitution. However, unexpected non-monotonic behavior under increasing numerical precision is an **investigation trigger**: establish whether it arises from implementation errors, mismatched references, experimental confounds, numerical interactions, or genuine workload-dependent behavior before deciding whether to retain or retire the benchmark (as occurred with `json_real_2k`).
 - **Use matched-tail scoring across context lengths:** Comparing single 128-token slices at different positions confounds text difficulty with context length. Always score the exact same trailing token window (`--match-tail 128000 --score-len 512`) across prefix lengths.
-- **Quarantine retired benchmarks in code:** Don't rely on memory—enforce quarantine checks in the evaluation CLI and stats helper so retired benchmarks fail hard if invoked.
+- **Quarantine retired benchmarks in code:** Once a benchmark is retired with a documented cause, enforce quarantine checks in the evaluation CLI and stats helper so retired benchmarks fail hard if invoked.
 
 ### Rule 5: Keep artifact identity unambiguous
 If two model variants can look identical at the header/filename level, evaluation tools will eventually mix them up. Embed explicit format metadata in binary headers (`goss` v2 `trunk_encoding`) and require `--trunk` / container self-identification checks before loading weights.

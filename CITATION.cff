@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "Goss Research: Empirical Corpus & Methodology for Hardware-Specialized LLM Inference"
+message: "If you use this empirical corpus, methodology, or dataset collection in your work, please cite it as below."
+type: dataset
+authors:
+  - name: "AgentAtelier"
+repository-code: "https://github.com/AgentAtelier/goss-research"
+url: "https://github.com/AgentAtelier/goss-research"
+license: CC-BY-4.0
+date-released: "2026-12-08"
+keywords:
+  - llm-inference
+  - rdna2
+  - rocm
+  - hip
+  - quantization
+  - speculative-decoding
+  - gpu-optimization
+references:
+  - type: software
+    title: "Goss: Experimental C++20/HIP Inference Engine for 27B Hybrid Gated DeltaNet + GQA on RX 6800"
+    authors:
+      - name: "AgentAtelier"
+    repository-code: "https://github.com/AgentAtelier/goss"
+    license: MIT

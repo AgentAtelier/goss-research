@@ -46,6 +46,14 @@ Do **not** blindly copy RX 6800 (`gfx1030`) implementation choices onto another 
    - GDN recurrent state (`149.6 MiB` FP32) collapses if naively cast to FP16 (`3.31` KLD) — keep recurrent state in FP32.
    - `GossSampler` CPU fast-path (streaming `top_k` min-heap + exact tail pre-filter for pure `top_p`) eliminates multi-millisecond CPU sampling bottlenecks on large vocabularies (`V >= 135K`) on any host CPU.
 
+### Tools Usable Without Compiling Goss or Owning an AMD GPU
+
+Several Python tools in this repository and `AgentAtelier/goss` run standalone on any CPU host:
+- `tools/audit_research_repo.py` and `tools/build_clean_needles.py` (`goss-research`): audit corpora/links and construct sanitized needle probes for any tokenizer.
+- `eval/scripts/eval_stats.py` (`goss`): Wilson 95% CI, exact two-sided McNemar, paired bootstrap CI, and strict JSON key checks.
+- `eval/scripts/run_humaneval.py`, `run_ifbench.py`, `run_gpqa_diamond.py`, and `run_http_throughput.py` (`goss`): OpenAI-compatible HTTP evaluation runners usable against any `/v1/chat/completions` server (note: run HumanEval inside an isolated container/VM with `--allow-unsafe-code-exec`).
+- `tools/audit_datasets.py` (`goss`): 16-gram train/eval overlap check (`--research-root /path/to/goss-research`).
+
 ---
 
 ## 4. Historical Negative Results Worth Re-Testing Elsewhere

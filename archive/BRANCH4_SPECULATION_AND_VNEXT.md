@@ -17,7 +17,7 @@ Consolidation and runtime verification of all speculative drafter tiers (`SAM`, 
 2. **Multi-Turn DMTP KV Ring Hole Fix (``goss2_server.cpp``):**
    - Previously, `dmtp_.inject_verify_taps(spine_, k_commit, cur_pos)` was skipped on the final decode step (`!sync_draft`), leaving a `k_commit`-token hole between `spine_.seq_len(live_)` and `dmtp_.kv_len()` when a subsequent turn extended `live_` via prefix reuse.
    - Fixed by unconditionally calling `dmtp_.inject_verify_taps(...)` right after `spine_.commit_verify(...)` on every step, plus adding a `dmtp_.kv_len() != cached` reset guard and abort cleanup in `prepare()`.
-3. **Draft Width Control (`--max-draft <0..7>`) & `Goss2MallDrafter` Compilation ([`Makefile`](../Makefile)):**
+3. **Draft Width Control (`--max-draft <0..7>`) & `Goss2MallDrafter` Compilation ([`Makefile`](https://github.com/AgentAtelier/goss/blob/main/Makefile)):**
    - Added `--max-draft <0..7>` (`0` = auto/drafter max) to `goss-server` and reported `spec_mode` + `max_draft` in `--dry-run`, ready banner, and `/health`.
    - Wired `$(BUILD)/engine/goss2_mall_drafter.o` into `ENGINE_OBJS` and verified `.g2md` Nano-EAGLE3 (`82.27 MiB <= 96 MiB`) on GPU.
 

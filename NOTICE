@@ -1,15 +1,70 @@
 # Third-Party Notices & Provenance (`goss-research`)
 
-This repository contains original research documentation, scripts, experimental measurements, and selected clean-room evaluation/calibration corpora from the Goss project.
+This repository contains original research documentation, scripts, experimental measurements, and selected sanitized evaluation/calibration corpora from the Goss project.
 
 ## Licensing Summary
 
-- **Original scripts and tools (`tools/`):** MIT License (see `LICENSE`).
-- **Original documentation, SVG figures, `experiments.jsonl`, authored text (`math_real_2k.bin`, `if_holdout.jsonl`), and original experimental measurements (`data/certification_20261207/`, `data/historical_v1/`):** CC-BY-4.0 (see `LICENSE`).
-- **Third-party excerpts in `data/corpora/`:**
-  - `corpus_ext_131k_ids.csv`, `calib_md_32x2048.bin`, and clean-room `needle_*_clean_ids.csv` include tokenized excerpts from [`llama.cpp`](https://github.com/ggml-org/llama.cpp) (MIT License, Copyright (c) 2023-2026 The ggml authors) and *The Adventures of Sherlock Holmes* (Project Gutenberg #1661, Public Domain).
-  - Upstream benchmarks (HumanEval, IFBench, HellaSwag, GPQA Diamond) are **not** redistributed raw here (except HumanEval prompt/completion records in `win4/a4_humaneval/responses.jsonl`, MIT). Raw GPQA Diamond questions are intentionally omitted.
+- **Original scripts and tools (`tools/`):** MIT License (see [`LICENSE`](LICENSE)).
+- **Original documentation, `experiments.jsonl`, authored text (`math_real_2k.bin`, `if_holdout.jsonl`), and original experimental measurements (`data/certification_20261207/`, `data/historical_v1/`):** CC-BY-4.0 (see [`LICENSE`](LICENSE)).
+- **Third-party excerpts in `data/corpora/` and `data/certification_20261207/`:**
+  - `corpus_ext_131k_ids.csv`, `calib_md_32x2048.bin`, and `needle_*_clean_ids.csv` include tokenized excerpts from [`llama.cpp`](https://github.com/ggml-org/llama.cpp) (MIT License, Copyright (c) 2023-2026 The ggml authors) and *The Adventures of Sherlock Holmes* (Project Gutenberg #1661, Public Domain).
+  - `data/certification_20261207/win4/a4_humaneval/responses.jsonl` includes HumanEval task identifiers and model completions derived from [`openai/human-eval`](https://github.com/openai/human-eval) (MIT License, Copyright (c) OpenAI).
+  - Raw GPQA Diamond questions, IFBench prompts, and HellaSwag items are **not** redistributed here.
 - **No model weights are included in this repository.** The flagship packed model is hosted separately under Apache-2.0 at `https://huggingface.co/AgentAtelier/Qwen3.8-27b-rx6800`, derived from `RadixArk/DaisyRose-27B` (Apache-2.0, finetune of `Qwen/Qwen3.8-27B`) and a local pruned Q4_0 DFlash2 GGUF (closest identified public upstream: `z-lab/Qwen3.8-27B-DFlash2`, Apache-2.0; exact source checkpoint SHA unrecorded).
+
+## Applicable Third-Party MIT Notices
+
+### `llama.cpp` (The ggml authors)
+
+```text
+MIT License
+
+Copyright (c) 2023-2026 The ggml authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### `human-eval` (OpenAI)
+
+```text
+The MIT License
+
+Copyright (c) OpenAI (https://openai.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 ## Trademarks & Independence
 
