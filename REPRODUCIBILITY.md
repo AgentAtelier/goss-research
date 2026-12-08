@@ -46,42 +46,44 @@ Each line in [`experiments.jsonl`](experiments.jsonl) is one JSON object with th
 
 ## 3. Worked End-to-End Example (Public Repositories Only)
 
-This example reproduces the GPU-free verification, dataset overlap audit, `--dry-run` VRAM ledger check, and (if an RX 6800 is present) 64K matched-tail KLD + sanitized needle run using only public repositories:
+This example reproduces the GPU-free verification, dataset overlap audit, `--dry-run` VRAM ledger check, and (if an RX 6800 is present) a sanitized 64K needle retrieval test using only public repositories:
 
 ```bash
 # 1. Clone both public repositories side by side
 git clone https://github.com/AgentAtelier/goss.git
 git clone https://github.com/AgentAtelier/goss-research.git
 
-# 2. GPU-free build, CPU+ASan suites, 185/185 HSACO check, and release gate
+# 2. Install Python dependencies (NumPy for build/audit + HF/eval tools)
+pip install -r goss/requirements-eval.txt
+
+# 3. GPU-free build, CPU+ASan suites, 185/185 HSACO check, and release gate
 env ROCR_VISIBLE_DEVICES= HIP_VISIBLE_DEVICES= CUDA_VISIBLE_DEVICES= HSA_OVERRIDE_GFX_VERSION= \
   make -C goss -j"$(nproc)" all check release-check
 
-# 3. Verify 0 shared 16-grams across published calibration & eval corpora
+# 4. Verify 0 shared 16-grams across published calibration & eval corpora
 python3 goss/tools/audit_datasets.py \
   --research-root goss-research \
-  --out /tmp/dataset_manifest.json
+  --out ./dataset_manifest.json
 
-# 4. Download & verify the pre-packed flagship GPTQ bundle (~15.1 GB)
-pip install -r goss/requirements-eval.txt
-hf download AgentAtelier/Qwen3.8-27b-rx6800 --local-dir /tmp/goss-hf-bundle
-(cd /tmp/goss-hf-bundle && sha256sum -c SHA256SUMS.txt)
+# 5. Download & verify the pre-packed flagship GPTQ bundle (~15.1 GB)
+hf download AgentAtelier/Qwen3.8-27b-rx6800 --local-dir ./goss-hf-bundle
+(cd ./goss-hf-bundle && sha256sum -c SHA256SUMS.txt)
 
 mkdir -p goss/models/trunks goss/models/drafters goss/models/tokenizers
-mv /tmp/goss-hf-bundle/daisyrose-27b-w4h1024-p1g.goss goss/models/trunks/
-mv /tmp/goss-hf-bundle/dflash2-qwen38-27b-w4g256-p1g.g2dm goss/models/drafters/
-mv /tmp/goss-hf-bundle/daisyrose-27b-tokenizer.json \
-   /tmp/goss-hf-bundle/p1g-eu-token-remap-135400.bin goss/models/tokenizers/
+mv ./goss-hf-bundle/daisyrose-27b-w4h1024-p1g.goss goss/models/trunks/
+mv ./goss-hf-bundle/dflash2-qwen38-27b-w4g256-p1g.g2dm goss/models/drafters/
+mv ./goss-hf-bundle/daisyrose-27b-tokenizer.json \
+   ./goss-hf-bundle/p1g-eu-token-remap-135400.bin goss/models/tokenizers/
 
-# 5. Audit goss-research including full token decoding
+# 6. Audit goss-research including full token decoding
 python3 goss-research/tools/audit_research_repo.py \
   --tokenizer goss/models/tokenizers/daisyrose-27b-tokenizer.json \
   --remap goss/models/tokenizers/p1g-eu-token-remap-135400.bin
 
-# 6. GPU-free --dry-run ledger validation for a4-dflash
+# 7. GPU-free --dry-run ledger validation for a4-dflash
 (cd goss && ./presets/launch.sh a4-dflash --dry-run)
 
-# 7. (Optional, RX 6800 GPU required) Run sanitized 64K needle probe + speed bench
+# 8. (Optional, RX 6800 GPU required) Run sanitized 64K needle probe + speed check
 (cd goss && ./bin/goss-eval \
   --model models/trunks/daisyrose-27b-w4h1024-p1g.goss \
   --trunk w4 --prefill-a4 all --prefill-pv auto \

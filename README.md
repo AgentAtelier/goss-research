@@ -1,6 +1,6 @@
 # Goss Research — Empirical Corpus & Methodology for Hardware-Specialized LLM Inference
 
-An open empirical research corpus, failure registry, sanitized dataset collection, and reusable optimization methodology built while fitting a 27-billion-parameter hybrid LLM (`RadixArk/DaisyRose-27B`, 48 Gated DeltaNet + 16 GQA layers) onto a single AMD Radeon RX 6800 (`gfx1030`, 16 GiB VRAM).
+An open empirical research corpus, failure registry, sanitized dataset collection, and reusable optimization methodology built while fitting a 27-billion-parameter hybrid LLM (`RadixArk/DaisyRose-27B`, 48 Gated DeltaNet + 16 GQA layers) onto a single AMD Radeon RX 6800 (`gfx1030`, 16 GiB VRAM). Across the repository this covers `30` indexed experiments, `6` archived branch and deep-dive reports, `8` sanitized evaluation/calibration corpora, certification result JSONs, and `0.2 s` hardware telemetry CSVs.
 
 Its primary value is the **transferable methodology**, **portability-tagged findings**, **negative results**, **measurement pitfalls**, and **raw experimental data** that a researcher or AI agent can adapt to another GPU or model.
 
