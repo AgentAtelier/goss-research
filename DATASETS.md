@@ -1,4 +1,4 @@
-# Datasets, Corpora & Licensing Inventory
+# Datasets & Provenance — sanitized corpora and licensing inventory
 
 This repository separates **publication-safe (sanitized) corpora** from **upstream public benchmarks** and **hashes-only historical artifacts**. Here, "publication-safe" / "sanitized" means private workspace files and paths were removed — not that all underlying text was independently authored from scratch.
 

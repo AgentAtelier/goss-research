@@ -1,4 +1,4 @@
-# Measurement Pitfalls & Benchmark Audit Trail
+# Measurement Pitfalls — a benchmark audit trail for GPU inference
 
 This page documents **what went wrong in our own measurements** and how we caught and fixed each trap. We preserve these failures openly because benchmark errors are among the easiest mistakes to repeat on a new GPU or engine.
 

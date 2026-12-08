@@ -1,5 +1,12 @@
 cff-version: 1.2.0
-title: "Goss Research: Empirical Corpus & Methodology for Hardware-Specialized LLM Inference"
+title: "Goss Research: empirical corpus and methodology for hardware-specialized LLM inference"
+abstract: >-
+  An open empirical corpus on LLM inference optimization under a hard VRAM and
+  memory-bandwidth budget: a reusable optimization and falsification loop,
+  portability-tagged findings, negative results with reopen criteria, a
+  benchmark-pitfall audit trail, sanitized corpora, an R0-R4 reproducibility
+  rubric, and the raw measurements behind fitting a 27B hybrid Gated DeltaNet +
+  GQA model in 16 GiB of VRAM on a single AMD RX 6800 (RDNA2, gfx1030).
 message: "If you use this empirical corpus, methodology, or dataset collection in your work, please cite it as below."
 type: dataset
 authors:
@@ -10,16 +17,21 @@ license: CC-BY-4.0
 date-released: "2026-12-08"
 keywords:
   - llm-inference
-  - rdna2
-  - rocm
-  - hip
+  - inference-optimization
+  - benchmarking
+  - reproducibility
+  - negative-results
   - quantization
   - speculative-decoding
   - gpu-optimization
+  - rdna2
+  - gfx1030
+  - rocm
+  - hip
 references:
   - type: software
-    title: "Goss: Experimental C++20/HIP Inference Engine for 27B Hybrid Gated DeltaNet + GQA on RX 6800"
+    title: "Goss: a C++20/HIP LLM inference engine for AMD RDNA2 (RX 6800, gfx1030)"
     authors:
       - name: "AgentAtelier"
-    repository-code: "https://github.com/AgentAtelier/goss"
+    repository-code: "https://github.com/AgentAtelier/goss-rdna2"
     license: MIT

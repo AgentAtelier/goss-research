@@ -1,4 +1,4 @@
-# AI Research Transfer Prompt
+# AI Research Transfer Prompt — starting on a new GPU or model
 
 Paste or pass this prompt to a fresh AI coding/research session when starting an LLM inference optimization project on a different GPU or model:
 

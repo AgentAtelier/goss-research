@@ -1,6 +1,6 @@
 # Branch 5 Frontend, Server Defaults, & OpenAI API (`branch/frontend-server-and-api`)
 
-Landing of the `D5-4` `GossSampler` CPU fast-path, Tier A/B `goss-server` alignment (including `MALL-DMTP` default `--max-draft 3`, `ub=512`, `--trunk auto|w4|nl4`, `--reasoning-format split|raw`), `<think>` / `max_tokens` / `/v1/completions` guard fixes, all 7 self-contained release launch presets under [`presets/`](https://github.com/AgentAtelier/goss/tree/main/presets), and live GPU HTTP certification on RX 6800 (`gfx1030`) under the standing **`197 W / -75 mV`** power envelope.
+Landing of the `D5-4` `GossSampler` CPU fast-path, Tier A/B `goss-server` alignment (including `MALL-DMTP` default `--max-draft 3`, `ub=512`, `--trunk auto|w4|nl4`, `--reasoning-format split|raw`), `<think>` / `max_tokens` / `/v1/completions` guard fixes, all 7 self-contained release launch presets under [`presets/`](https://github.com/AgentAtelier/goss-rdna2/tree/main/presets), and live GPU HTTP certification on RX 6800 (`gfx1030`) under the standing **`197 W / -75 mV`** power envelope.
 
 ---
 

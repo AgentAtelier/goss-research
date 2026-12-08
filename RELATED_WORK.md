@@ -1,4 +1,4 @@
-# Related Work & Foundations
+# Related Work — foundations in quantization, attention and speculative decoding
 
 This project stands directly on open-source implementations and published research from the community:
 

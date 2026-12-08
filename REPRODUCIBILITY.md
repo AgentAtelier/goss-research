@@ -1,4 +1,4 @@
-# Reproducibility, Schema & Worked Example (`R0–R4`)
+# Reproducibility — `R0–R4` rubric, `experiments.jsonl` schema and worked example
 
 Not every historical measurement in a fast-moving systems project can be re-run bit-for-bit on day one, especially when 50+ GB upstream checkpoints or legacy development trees are involved. Instead of over-claiming full reproducibility, we classify individual experiments and artifacts on an **`R0–R4`** scale:
 
@@ -50,7 +50,7 @@ This example reproduces the GPU-free verification, dataset overlap audit, `--dry
 
 ```bash
 # 1. Clone both public repositories side by side
-git clone https://github.com/AgentAtelier/goss.git
+git clone https://github.com/AgentAtelier/goss-rdna2.git goss
 git clone https://github.com/AgentAtelier/goss-research.git
 
 # 2. Install Python dependencies (NumPy for build/audit + HF/eval tools)

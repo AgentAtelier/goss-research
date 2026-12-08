@@ -1,11 +1,14 @@
-# Goss Research — Empirical Corpus & Methodology for Hardware-Specialized LLM Inference
+# Goss Research — empirical LLM inference optimization on one AMD RX 6800 (RDNA2, gfx1030)
 
-An open empirical research corpus, failure registry, sanitized dataset collection, and reusable optimization methodology built while fitting a 27-billion-parameter hybrid LLM (`RadixArk/DaisyRose-27B`, 48 Gated DeltaNet + 16 GQA layers) onto a single AMD Radeon RX 6800 (`gfx1030`, 16 GiB VRAM). Across the repository this covers `30` indexed experiments, `6` archived branch and deep-dive reports, `8` sanitized evaluation/calibration corpora, certification result JSONs, and `0.2 s` hardware telemetry CSVs.
+An open research corpus on **LLM inference optimization under a hard VRAM and memory-bandwidth budget**: what was measured, how it was measured, which conclusions transfer to other GPUs and models, and which ones did not survive scrutiny. The measurements come from fitting a 27-billion-parameter hybrid LLM (`RadixArk/DaisyRose-27B`, 48 Gated DeltaNet + 16 GQA layers, a finetune of `Qwen/Qwen3.8-27B`) into `16 GiB` of VRAM on one AMD Radeon RX 6800 (`gfx1030`, RDNA2, HIP/ROCm). Across the repository this covers `30` indexed experiments, `6` archived branch and deep-dive reports, `8` sanitized evaluation/calibration corpora, certification result JSONs, and `0.2 s` hardware telemetry CSVs.
 
-Its primary value is the **transferable methodology**, **portability-tagged findings**, **negative results**, **measurement pitfalls**, and **raw experimental data** that a researcher or AI agent can adapt to another GPU or model.
+It is written for researchers, GPU performance engineers and AI agents who want the **method** rather than this particular implementation: a reusable optimization and falsification loop, portability-tagged findings, a negative-results registry, a benchmark-pitfall audit trail, provenance-tagged datasets, and an `R0–R4` reproducibility rubric. Numbers carry their conditions, rejected approaches keep their reopen criteria, and measured claims are kept separate from unverified hypotheses.
 
-- **Engine Implementation:** [`AgentAtelier/goss`](https://github.com/AgentAtelier/goss) (C++20/HIP runtime, packers, evaluation suite, HTTP server)
-- **Pre-Packed Flagship Model (Apache-2.0):** [`AgentAtelier/Qwen3.8-27b-rx6800`](https://huggingface.co/AgentAtelier/Qwen3.8-27b-rx6800) (`v0.5` GPTQ `W4_G256` trunk + `W4_H1024` head + `DFlash2` drafter)
+**The three Goss publications**
+
+- **Engine (the implementation these measurements came from):** [`AgentAtelier/goss-rdna2`](https://github.com/AgentAtelier/goss-rdna2) — C++20/HIP runtime, `.goss` packers, evaluation suite, OpenAI-compatible HTTP server.
+- **This repository (the research corpus):** methodology, portability-tagged findings, negative results, measurement pitfalls and sanitized data.
+- **Model bundle (Apache-2.0):** [`AgentAtelier/Qwen3.8-27b-rx6800`](https://huggingface.co/AgentAtelier/Qwen3.8-27b-rx6800) (`v0.5` GPTQ `W4_G256` trunk + `W4_H1024` head + `DFlash2` drafter).
 
 ## Start Here (For Researchers & AI Agents)
 

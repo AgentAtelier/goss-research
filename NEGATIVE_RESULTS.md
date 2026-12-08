@@ -1,4 +1,4 @@
-# Negative Results & Rejected Approaches
+# Negative Results — rejected kernels, quantization schemes and benchmarks
 
 In Goss, failed hypotheses are first-class research outputs. Every rejected approach below records **why it failed** (so you know whether it transfers to your hardware) and **what would justify revisiting it**.
 

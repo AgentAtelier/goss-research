@@ -1,4 +1,4 @@
-# Empirical Findings (Tagged by Portability)
+# Empirical Findings — LLM inference optimization results tagged by portability
 
 Every finding below is backed by measurements in [`data/`](data/) or [`archive/`](archive/), indexed in [`experiments.jsonl`](experiments.jsonl), and tagged with its **portability scope**:
 

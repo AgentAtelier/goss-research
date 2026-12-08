@@ -1,4 +1,4 @@
-# Porting Guide: Applying Goss Research to Another GPU or Model
+# Porting Guide — applying these findings to another GPU or model
 
 This guide is for an engineer or AI agent starting an inference optimization project on a **different GPU** (NVIDIA Ada/Blackwell/Ampere, AMD RDNA3/RDNA4/CDNA, Apple Silicon, Intel Arc) or a **different model architecture**.
 
@@ -48,7 +48,7 @@ Do **not** blindly copy RX 6800 (`gfx1030`) implementation choices onto another 
 
 ### Tools Usable Without Compiling Goss or Owning an AMD GPU
 
-Several Python tools in this repository and `AgentAtelier/goss` run standalone on any CPU host:
+Several Python tools in this repository and in [`AgentAtelier/goss-rdna2`](https://github.com/AgentAtelier/goss-rdna2) run standalone on any CPU host:
 - `tools/audit_research_repo.py` and `tools/build_clean_needles.py` (`goss-research`): audit corpora/links and construct sanitized needle probes for any tokenizer.
 - `eval/scripts/eval_stats.py` (`goss`): Wilson 95% CI, exact two-sided McNemar, paired bootstrap CI, and strict JSON key checks.
 - `eval/scripts/run_humaneval.py`, `run_ifbench.py`, `run_gpqa_diamond.py`, and `run_http_throughput.py` (`goss`): OpenAI-compatible HTTP evaluation runners usable against any `/v1/chat/completions` server (note: run HumanEval inside an isolated container/VM with `--allow-unsafe-code-exec`).

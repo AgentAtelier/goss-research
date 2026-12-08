@@ -1,4 +1,4 @@
-# Reusable Inference Optimization Methodology
+# Research Methodology — a reusable optimization and falsification loop
 
 This document extracts the experimental process developed during the Goss project so it can be applied to **any GPU architecture, memory hierarchy, or model family**—especially when collaborating with AI coding agents under tight hardware constraints.
 

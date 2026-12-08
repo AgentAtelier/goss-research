@@ -1,4 +1,4 @@
-# Target Hardware Characterization Template
+# Hardware Profile Template — characterizing a new target GPU
 
 Fill this out **before** porting kernels, choosing quantization formats, or designing a VRAM/paging layout for a new GPU.
 
